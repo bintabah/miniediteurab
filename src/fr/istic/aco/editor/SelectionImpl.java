@@ -1,15 +1,15 @@
 package fr.istic.aco.editor;
 
 public class SelectionImpl implements Selection {
+    private StringBuffer selection;
 
-    private String selection;
     private final int bufferBeginIndex = 0;
-    private final int bufferEndIndex = 0;
+    private final int bufferEndIndex = selection.length()-1; //Correct ?
 
-    private int beginIndex = bufferBeginIndex;
-    private int endIndex = bufferBeginIndex;
+    private int beginIndex = 0;
+    private int endIndex = 0;
 
-        /**
+    /**
      * Provides the index of the first character designated
      * by the selection.
      *
@@ -29,7 +29,7 @@ public class SelectionImpl implements Selection {
      */
     @Override
     public int getEndIndex(){
-        return this.endIndex;
+        return this.endIndex + 1;
     }
 
     /**
@@ -50,7 +50,7 @@ public class SelectionImpl implements Selection {
      */
     @Override
     public int getBufferEndIndex(){
-        return this.bufferEndIndex;
+        return this.bufferEndIndex + 1;
     }
 
     /**
@@ -61,7 +61,14 @@ public class SelectionImpl implements Selection {
      */
     @Override
     public void setBeginIndex(int beginIndex){
-        this.beginIndex = beginIndex;
+        try {
+            if (beginIndex < this.bufferBeginIndex || beginIndex > this.bufferEndIndex) {
+                throw new IndexOutOfBoundsException();
+            }
+            this.beginIndex = beginIndex;
+        } catch (IndexOutOfBoundsException e) {
+            System.out.println("IndexOutOfBoundsException");
+        }
     }
 
     /**
@@ -72,7 +79,13 @@ public class SelectionImpl implements Selection {
      */
     @Override
     public void setEndIndex(int endIndex){
-        this.endIndex = endIndex;
+        try {
+            if (endIndex > this.endIndex) {
+                throw new IndexOutOfBoundsException();
+            }
+            this.endIndex = endIndex;
+        } catch (IndexOutOfBoundsException e) {
+            System.out.println("IndexOutOfBoundsException");
+        }
     }
-    
 }
