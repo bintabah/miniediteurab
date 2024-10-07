@@ -2,6 +2,13 @@ package fr.istic.aco.editor;
 
 public class SelectionImpl implements Selection {
 
+    private String selection;
+    private final int bufferBeginIndex = 0;
+    private final int bufferEndIndex = 0;
+
+    private int beginIndex = bufferBeginIndex;
+    private int endIndex = bufferBeginIndex;
+
         /**
      * Provides the index of the first character designated
      * by the selection.
@@ -10,7 +17,7 @@ public class SelectionImpl implements Selection {
      */
     @Override
     public int getBeginIndex(){
-        return 0;
+        return this.beginIndex;
     }
 
     /**
@@ -22,7 +29,7 @@ public class SelectionImpl implements Selection {
      */
     @Override
     public int getEndIndex(){
-        return 0;
+        return this.endIndex;
     }
 
     /**
@@ -32,7 +39,7 @@ public class SelectionImpl implements Selection {
      */
     @Override
     public int getBufferBeginIndex(){
-        return 0;
+        return this.bufferBeginIndex;
     }
 
     /**
@@ -43,7 +50,7 @@ public class SelectionImpl implements Selection {
      */
     @Override
     public int getBufferEndIndex(){
-        return 0;
+        return this.bufferEndIndex;
     }
 
     /**
@@ -54,7 +61,7 @@ public class SelectionImpl implements Selection {
      */
     @Override
     public void setBeginIndex(int beginIndex){
-        //
+        this.beginIndex = beginIndex;
     }
 
     /**
@@ -65,7 +72,7 @@ public class SelectionImpl implements Selection {
      */
     @Override
     public void setEndIndex(int endIndex){
-        //
+        this.endIndex = endIndex;
     }
     
 }
