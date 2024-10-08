@@ -1,10 +1,10 @@
 package fr.istic.aco.editor;
 
 public class SelectionImpl implements Selection {
-    private StringBuffer selection;
+    private StringBuffer buffer;
 
     private final int bufferBeginIndex = 0;
-    private final int bufferEndIndex = selection.length()-1; //Correct ?
+    private final int bufferEndIndex = buffer.length();
 
     private int beginIndex = 0;
     private int endIndex = 0;
