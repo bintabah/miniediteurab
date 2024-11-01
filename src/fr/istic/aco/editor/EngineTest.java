@@ -26,6 +26,11 @@ class EngineTest {
         assertEquals(0,selection.getBeginIndex());
         assertEquals(selection.getBufferBeginIndex(),selection.getBeginIndex());
         assertEquals("",engine.getBufferContents());
+        engine.insert("abcdedf");
+        selection.setBeginIndex(0);
+        selection.setEndIndex(5);
+        assertEquals(0,selection.getBeginIndex());
+        assertEquals(5,selection.getEndIndex());
     }
 
     @Test
