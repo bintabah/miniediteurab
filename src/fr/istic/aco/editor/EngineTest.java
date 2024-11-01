@@ -59,7 +59,6 @@ class EngineTest {
 
     @Test
     void copySelectedText() {
-        setUp();
         engine.insert("abcdef");
         selection.setBeginIndex(0);
         selection.setEndIndex(5);
@@ -69,7 +68,6 @@ class EngineTest {
 
     @Test
     void pasteClipboard() {
-        setUp();
         engine.insert("abcdef");
         selection.setBeginIndex(0);
         selection.setEndIndex(5);
