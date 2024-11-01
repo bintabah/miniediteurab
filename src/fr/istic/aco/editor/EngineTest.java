@@ -23,7 +23,6 @@ class EngineTest {
     @Test
     @DisplayName("Buffer must be empty after initialisation")
     void getSelection() {
-        setUp();
         assertEquals(0,selection.getBeginIndex());
         assertEquals(selection.getBufferBeginIndex(),selection.getBeginIndex());
         assertEquals("",engine.getBufferContents());
@@ -31,7 +30,6 @@ class EngineTest {
 
     @Test
     void getBufferContents() {
-        setUp();
         assertEquals("", engine.getBufferContents());
         engine.insert("abcdedf");
         assertEquals("abcdef", engine.getBufferContents());
@@ -39,7 +37,6 @@ class EngineTest {
 
     @Test
     void getClipboardContents() {
-        setUp();
         assertEquals("", engine.getClipboardContents());
         engine.copySelectedText();
         assertEquals("", engine.getClipboardContents());
@@ -52,7 +49,6 @@ class EngineTest {
 
     @Test
     void cutSelectedText() {
-        setUp();
         engine.insert("abcdef");
         selection.setBeginIndex(0);
         selection.setEndIndex(5);
