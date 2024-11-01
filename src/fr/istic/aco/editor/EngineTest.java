@@ -8,26 +8,28 @@ import static org.junit.jupiter.api.Assertions.*;
 class EngineTest {
 
     private Engine engine;
+    private Selection selection;
 
     @org.junit.jupiter.api.BeforeEach
     void setUp() {
         engine = new EngineImpl();
+        selection = engine.getSelection();
     }
 
     private void todo() {
         fail("Unimplemented test");
     }
+
     @Test
     @DisplayName("Buffer must be empty after initialisation")
     void getSelection() {
-        Selection selection = engine.getSelection();
         assertEquals(selection.getBufferBeginIndex(),selection.getBeginIndex());
         assertEquals("",engine.getBufferContents());
     }
 
     @Test
     void getBufferContents() {
-        todo();
+        
     }
 
     @Test

@@ -13,7 +13,7 @@ public class EngineImpl implements Engine {
     }
 
     /**
-     * Provides the whole contents of the buffer, as a string
+     * Provides the whole contents of the buffer, adefine the main method as: public static void main(String[] args)s a string
      *
      * @return a copy of the buffer's contents
      */
