@@ -23,6 +23,7 @@ class EngineTest {
     @Test
     @DisplayName("Buffer must be empty after initialisation")
     void getSelection() {
+        setUp();
         assertEquals(0,selection.getBeginIndex());
         assertEquals(selection.getBufferBeginIndex(),selection.getBeginIndex());
         assertEquals("",engine.getBufferContents());
@@ -30,31 +31,34 @@ class EngineTest {
 
     @Test
     void getBufferContents() {
+        setUp();
         assertEquals("", engine.getBufferContents());
-        engine.insert("Hello, World!");
-        assertEquals("Hello, World!", engine.getBufferContents());
+        engine.insert("abcdedf");
+        assertEquals("abcdef", engine.getBufferContents());
     }
 
     @Test
     void getClipboardContents() {
+        setUp();
         assertEquals("", engine.getClipboardContents());
         engine.copySelectedText();
         assertEquals("", engine.getClipboardContents());
-        engine.insert("Hello, World!");
+        engine.insert("abcdedf");
         selection.setBeginIndex(0);
         selection.setEndIndex(5);
         engine.copySelectedText();
-        assertEquals("Hello", engine.getClipboardContents());
+        assertEquals("abcde", engine.getClipboardContents());
     }
 
     @Test
     void cutSelectedText() {
-        engine.insert("Hello, World!");
+        setUp();
+        engine.insert("abcdef");
         selection.setBeginIndex(0);
         selection.setEndIndex(5);
         engine.cutSelectedText();
-        assertEquals("Hello", engine.getClipboardContents());
-        assertEquals(", World!", engine.getBufferContents());
+        assertEquals("abcde", engine.getClipboardContents());
+        assertEquals("f", engine.getBufferContents());
     }
 
     @Test
