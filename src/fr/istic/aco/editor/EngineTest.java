@@ -59,22 +59,23 @@ class EngineTest {
 
     @Test
     void copySelectedText() {
-        engine.insert("Hello, World!");
+        setUp();
+        engine.insert("abcdef");
         selection.setBeginIndex(0);
         selection.setEndIndex(5);
         engine.copySelectedText();
-        assertEquals("Hello", engine.getClipboardContents());
+        assertEquals("abcde", engine.getClipboardContents());
     }
 
     @Test
     void pasteClipboard() {
-        engine.insert("Hello, World!");
+        setUp();
+        engine.insert("abcdef");
         selection.setBeginIndex(0);
         selection.setEndIndex(5);
         engine.copySelectedText();
-        selection.setBeginIndex(7);
-        selection.setEndIndex(12);
+        selection.setBeginIndex(6);
         engine.pasteClipboard();
-        assertEquals("Hello, Hello!", engine.getBufferContents());
+        assertEquals("abcdefabcde", engine.getBufferContents());
     }
 }
