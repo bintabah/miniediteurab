@@ -49,16 +49,32 @@ class EngineTest {
 
     @Test
     void cutSelectedText() {
-        todo();
+        engine.insert("Hello, World!");
+        selection.setBeginIndex(0);
+        selection.setEndIndex(5);
+        engine.cutSelectedText();
+        assertEquals("Hello", engine.getClipboardContents());
+        assertEquals(", World!", engine.getBufferContents());
     }
 
     @Test
     void copySelectedText() {
-        todo();
+        engine.insert("Hello, World!");
+        selection.setBeginIndex(0);
+        selection.setEndIndex(5);
+        engine.copySelectedText();
+        assertEquals("Hello", engine.getClipboardContents());
     }
 
     @Test
     void pasteClipboard() {
-        todo();
+        engine.insert("Hello, World!");
+        selection.setBeginIndex(0);
+        selection.setEndIndex(5);
+        engine.copySelectedText();
+        selection.setBeginIndex(7);
+        selection.setEndIndex(12);
+        engine.pasteClipboard();
+        assertEquals("Hello, Hello!", engine.getBufferContents());
     }
 }
