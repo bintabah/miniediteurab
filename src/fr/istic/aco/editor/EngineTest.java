@@ -23,18 +23,28 @@ class EngineTest {
     @Test
     @DisplayName("Buffer must be empty after initialisation")
     void getSelection() {
+        assertEquals(0,selection.getBeginIndex());
         assertEquals(selection.getBufferBeginIndex(),selection.getBeginIndex());
         assertEquals("",engine.getBufferContents());
     }
 
     @Test
     void getBufferContents() {
-        
+        assertEquals("", engine.getBufferContents());
+        engine.insert("Hello, World!");
+        assertEquals("Hello, World!", engine.getBufferContents());
     }
 
     @Test
     void getClipboardContents() {
-        todo();
+        assertEquals("", engine.getClipboardContents());
+        engine.copySelectedText();
+        assertEquals("", engine.getClipboardContents());
+        engine.insert("Hello, World!");
+        selection.setBeginIndex(0);
+        selection.setEndIndex(5);
+        engine.copySelectedText();
+        assertEquals("Hello", engine.getClipboardContents());
     }
 
     @Test
