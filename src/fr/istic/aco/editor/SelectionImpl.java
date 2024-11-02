@@ -3,16 +3,14 @@ package fr.istic.aco.editor;
 public class SelectionImpl implements Selection {
     private StringBuilder buffer;
     private final int bufferBeginIndex;
-    private final int bufferEndIndex;
     private int beginIndex;
     private int endIndex;
 
     public SelectionImpl(StringBuilder buffer) {
         this.buffer = buffer;
         bufferBeginIndex = 0;
-        bufferEndIndex = buffer.length();
         beginIndex = bufferBeginIndex;
-        endIndex = bufferEndIndex;
+        endIndex = buffer.length();
     }
 
     /**
@@ -56,7 +54,7 @@ public class SelectionImpl implements Selection {
      */
     @Override
     public int getBufferEndIndex(){
-        return this.bufferEndIndex;
+        return this.buffer.length();
     }
 
     /**
@@ -67,7 +65,7 @@ public class SelectionImpl implements Selection {
      */
     @Override
     public void setBeginIndex(int beginIndex) {
-        if (beginIndex < this.bufferBeginIndex || beginIndex > this.bufferEndIndex) {
+        if (beginIndex < this.bufferBeginIndex || beginIndex > this.buffer.length()) {
             throw new IndexOutOfBoundsException();
         }
         this.beginIndex = beginIndex;
@@ -81,7 +79,7 @@ public class SelectionImpl implements Selection {
      */
     @Override
     public void setEndIndex(int endIndex){
-        if (endIndex > this.bufferEndIndex || endIndex <= this.beginIndex || endIndex < this.bufferBeginIndex){
+        if (endIndex > this.buffer.length() || endIndex <= this.beginIndex || endIndex < this.bufferBeginIndex){
             throw new IllegalArgumentException("Invalid endIndex");
         }
         this.endIndex = endIndex;
