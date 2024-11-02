@@ -90,8 +90,9 @@ public class SelectionImpl implements Selection {
         try {
             if (endIndex > this.endIndex) {
                 throw new IndexOutOfBoundsException();
-            }
-            this.endIndex = endIndex;
+            } else if (endIndex <= this.getBufferEndIndex()){
+                this.endIndex = endIndex;
+            } 
         } catch (IndexOutOfBoundsException e) {
             System.out.println("IndexOutOfBoundsException");
         }
