@@ -2,10 +2,8 @@ package fr.istic.aco.editor;
 
 public class SelectionImpl implements Selection {
     private StringBuilder buffer;
-
     private final int bufferBeginIndex;
     private final int bufferEndIndex;
-
     private int beginIndex;
     private int endIndex;
 
@@ -13,8 +11,8 @@ public class SelectionImpl implements Selection {
         this.buffer = buffer;
         bufferBeginIndex = 0;
         bufferEndIndex = buffer.length();
-        beginIndex = 0;
-        endIndex = 1;
+        beginIndex = bufferBeginIndex;
+        endIndex = bufferEndIndex;
     }
 
     /**
