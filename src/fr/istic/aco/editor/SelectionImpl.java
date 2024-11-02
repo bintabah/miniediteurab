@@ -68,15 +68,11 @@ public class SelectionImpl implements Selection {
      * @throws IndexOutOfBoundsException if the beginIndex is out of bounds
      */
     @Override
-    public void setBeginIndex(int beginIndex){
-        try {
-            if (beginIndex < this.bufferBeginIndex || beginIndex > this.bufferEndIndex) {
-                throw new IndexOutOfBoundsException();
-            }
-            this.beginIndex = beginIndex;
-        } catch (IndexOutOfBoundsException e) {
-            System.out.println("IndexOutOfBoundsException");
+    public void setBeginIndex(int beginIndex) {
+        if (beginIndex < this.bufferBeginIndex || beginIndex > this.bufferEndIndex) {
+            throw new IndexOutOfBoundsException();
         }
+        this.beginIndex = beginIndex;
     }
 
     /**
