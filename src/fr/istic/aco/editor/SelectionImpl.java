@@ -83,13 +83,9 @@ public class SelectionImpl implements Selection {
      */
     @Override
     public void setEndIndex(int endIndex){
-        try {
-            if (endIndex > this.endIndex) {
-                throw new IndexOutOfBoundsException();
-            }
-            this.endIndex = endIndex;
-        } catch (IndexOutOfBoundsException e) {
-            System.out.println("IndexOutOfBoundsException");
+        if (endIndex > this.bufferEndIndex || endIndex <= this.beginIndex || endIndex < this.bufferBeginIndex){
+            throw new IllegalArgumentException("Invalid endIndex");
         }
+        this.endIndex = endIndex;
     }
 }
