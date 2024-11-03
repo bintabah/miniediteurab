@@ -41,7 +41,7 @@ public class EngineImpl implements Engine {
      */
     @Override
     public void cutSelectedText() {
-        // TODO
+        this.buffer.delete(this.getSelection().getBeginIndex(), this.getSelection().getEndIndex());
     }
 
     /**
