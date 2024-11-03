@@ -20,8 +20,7 @@ public class EngineImpl implements Engine {
      */
     @Override
     public String getBufferContents() {
-        // TODO
-        return null;
+        return this.buffer.toString();
     }
 
     /**
