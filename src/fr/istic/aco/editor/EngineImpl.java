@@ -1,6 +1,7 @@
 package fr.istic.aco.editor;
 
 public class EngineImpl implements Engine {
+    private StringBuilder buffer;
     /**
      * Provides access to the selection control object
      *
@@ -19,8 +20,7 @@ public class EngineImpl implements Engine {
      */
     @Override
     public String getBufferContents() {
-        // TODO
-        return null;
+        return this.buffer.toString();
     }
 
     /**
