@@ -1,6 +1,7 @@
 package fr.istic.aco.editor;
 
 public class EngineImpl implements Engine {
+    private String clipboard;
     /**
      * Provides access to the selection control object
      *
@@ -30,8 +31,7 @@ public class EngineImpl implements Engine {
      */
     @Override
     public String getClipboardContents() {
-        // TODO
-        return null;
+        return this.clipboard;
     }
 
     /**
