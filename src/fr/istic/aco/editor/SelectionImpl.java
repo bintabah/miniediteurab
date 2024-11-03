@@ -3,12 +3,14 @@ package fr.istic.aco.editor;
 public class SelectionImpl implements Selection {
     private StringBuilder buffer;
     private final int bufferBeginIndex;
+    private int bufferEndIndex;
     private int beginIndex;
     private int endIndex;
 
     public SelectionImpl(StringBuilder buffer) {
         this.buffer = buffer;
         bufferBeginIndex = 0;
+        bufferEndIndex = buffer.length();
         beginIndex = bufferBeginIndex;
         endIndex = buffer.length();
     }
