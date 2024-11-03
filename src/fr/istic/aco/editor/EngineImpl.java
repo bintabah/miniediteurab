@@ -31,8 +31,7 @@ public class EngineImpl implements Engine {
      */
     @Override
     public String getClipboardContents() {
-        // TODO
-        return null;
+        return this.clipboard;
     }
 
     /**
