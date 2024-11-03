@@ -1,7 +1,8 @@
 package fr.istic.aco.editor;
 
 public class EngineImpl implements Engine {
-    private String clipboard;
+    private StringBuilder buffer;
+    
     /**
      * Provides access to the selection control object
      *
