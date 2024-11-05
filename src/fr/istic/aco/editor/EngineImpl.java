@@ -3,6 +3,14 @@ package fr.istic.aco.editor;
 public class EngineImpl implements Engine {
     private String clipBoard;
     private StringBuilder buffer;
+    private Selection selection;
+
+    public EngineImpl() {
+        this.clipBoard = "";
+        this.buffer = new StringBuilder();
+        this.selection = new SelectionImpl(this.buffer);
+    }
+
     /**
      * Provides access to the selection control object
      *
@@ -10,7 +18,6 @@ public class EngineImpl implements Engine {
      */
     @Override
     public Selection getSelection() {
-        // TODO
         return null;
     }
 
