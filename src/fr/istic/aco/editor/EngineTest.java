@@ -77,7 +77,8 @@ class EngineTest {
         selection.setBeginIndex(0);
         selection.setEndIndex(5);
         engine.copySelectedText();
-        selection.setBeginIndex(4);
+        selection.setBeginIndex(6);
+        selection.setEndIndex(6);
         engine.pasteClipboard();
         assertEquals("abcdabcdef", engine.getBufferContents());
     }

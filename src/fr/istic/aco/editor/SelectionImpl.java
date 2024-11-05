@@ -68,8 +68,8 @@ public class SelectionImpl implements Selection {
      */
     @Override
     public void setBeginIndex(int beginIndex) {
-        if (beginIndex < this.BUFFER_BEGIN_INDEX || beginIndex > this.buffer.length() || beginIndex > endIndex) {
-            throw new IndexOutOfBoundsException();
+        if (beginIndex < this.BUFFER_BEGIN_INDEX || beginIndex > this.buffer.length()) {
+            throw new IndexOutOfBoundsException("Invalid beginIndex");
         }
         this.beginIndex = beginIndex;
     }
@@ -82,8 +82,8 @@ public class SelectionImpl implements Selection {
      */
     @Override
     public void setEndIndex(int endIndex){
-        if (endIndex > this.buffer.length() || endIndex < this.BUFFER_BEGIN_INDEX || endIndex < this.beginIndex){
-            throw new IllegalArgumentException("Invalid endIndex");
+        if (endIndex < this.BUFFER_BEGIN_INDEX || endIndex > this.buffer.length()){
+            throw new IndexOutOfBoundsException("Invalid endIndex");
         }
         this.endIndex = endIndex;
     }
