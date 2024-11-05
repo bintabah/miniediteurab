@@ -2,16 +2,17 @@ package fr.istic.aco.editor;
 
 public class SelectionImpl implements Selection {
     private StringBuilder buffer;
-    private final int bufferBeginIndex;
-    private int bufferEndIndex;
     private int beginIndex;
     private int endIndex;
+    private final int BUFFER_BEGIN_INDEX;
 
+    /*
+     * Constructor
+     */
     public SelectionImpl(StringBuilder buffer) {
         this.buffer = buffer;
-        bufferBeginIndex = 0;
-        bufferEndIndex = buffer.length();
-        beginIndex = bufferBeginIndex;
+        BUFFER_BEGIN_INDEX = 0;
+        beginIndex = BUFFER_BEGIN_INDEX;
         endIndex = buffer.length();
     }
 
@@ -45,7 +46,7 @@ public class SelectionImpl implements Selection {
      */
     @Override
     public int getBufferBeginIndex(){
-        return this.bufferBeginIndex;
+        return this.BUFFER_BEGIN_INDEX;
     }
 
     /**
@@ -67,7 +68,7 @@ public class SelectionImpl implements Selection {
      */
     @Override
     public void setBeginIndex(int beginIndex) {
-        if (beginIndex < this.bufferBeginIndex || beginIndex > this.buffer.length()) {
+        if (beginIndex < this.BUFFER_BEGIN_INDEX || beginIndex > this.buffer.length() || beginIndex > endIndex) {
             throw new IndexOutOfBoundsException();
         }
         this.beginIndex = beginIndex;
@@ -81,7 +82,7 @@ public class SelectionImpl implements Selection {
      */
     @Override
     public void setEndIndex(int endIndex){
-        if (endIndex > this.buffer.length() || endIndex <= this.beginIndex || endIndex < this.bufferBeginIndex){
+        if (endIndex > this.buffer.length() || endIndex < this.BUFFER_BEGIN_INDEX || endIndex < this.beginIndex){
             throw new IllegalArgumentException("Invalid endIndex");
         }
         this.endIndex = endIndex;
