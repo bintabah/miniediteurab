@@ -10,8 +10,7 @@ public class EngineImpl implements Engine {
      */
     @Override
     public Selection getSelection() {
-        // TODO
-        return null;
+        return this.selection;
     }
 
     /**
