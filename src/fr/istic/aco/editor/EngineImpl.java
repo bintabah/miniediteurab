@@ -60,7 +60,7 @@ public class EngineImpl implements Engine {
      */
     @Override
     public void pasteClipboard() {
-        // TODO
+        buffer.replace(this.getSelection().getBeginIndex(), this.getSelection().getEndIndex(), clipBoard);
     }
 
     /**
