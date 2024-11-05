@@ -3,6 +3,14 @@ package fr.istic.aco.editor;
 public class EngineImpl implements Engine {
     private String clipBoard;
     private StringBuilder buffer;
+    private Selection selection;
+
+    public EngineImpl() {
+        this.clipBoard = "";
+        this.buffer = new StringBuilder();
+        this.selection = new SelectionImpl(this.buffer);
+    }
+
     /**
      * Provides access to the selection control object
      *
@@ -40,7 +48,8 @@ public class EngineImpl implements Engine {
      */
     @Override
     public void cutSelectedText() {
-        // TODO
+        this.clipBoard = this.buffer.substring(this.getSelection().getBeginIndex(), this.getSelection().getEndIndex());
+        this.buffer.delete(this.getSelection().getBeginIndex(), this.getSelection().getEndIndex());
     }
 
     /**
@@ -50,7 +59,7 @@ public class EngineImpl implements Engine {
      */
     @Override
     public void copySelectedText() {
-        // TODO
+       this.clipBoard = buffer.substring(this.getSelection().getBeginIndex(), this.getSelection().getEndIndex());
     }
 
     /**
@@ -59,7 +68,7 @@ public class EngineImpl implements Engine {
      */
     @Override
     public void pasteClipboard() {
-        // TODO
+        buffer.replace(this.getSelection().getBeginIndex(), this.getSelection().getEndIndex(), clipBoard);
     }
 
     /**
