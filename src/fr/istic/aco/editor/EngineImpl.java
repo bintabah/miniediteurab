@@ -51,7 +51,7 @@ public class EngineImpl implements Engine {
      */
     @Override
     public void copySelectedText() {
-        // TODO
+       this.clipBoard = buffer.substring(this.getSelection().getBeginIndex(), this.getSelection().getEndIndex());
     }
 
     /**
