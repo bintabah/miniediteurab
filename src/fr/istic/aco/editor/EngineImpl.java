@@ -18,7 +18,7 @@ public class EngineImpl implements Engine {
      */
     @Override
     public Selection getSelection() {
-        return null;
+        return this.selection;
     }
 
     /**
