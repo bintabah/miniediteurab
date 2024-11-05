@@ -48,8 +48,8 @@ public class EngineImpl implements Engine {
      */
     @Override
     public void cutSelectedText() {
-        this.clipBoard = this.buffer.substring(this.getSelection().getBeginIndex(), this.getSelection().getEndIndex());
-        this.buffer.delete(this.getSelection().getBeginIndex(), this.getSelection().getEndIndex());
+        this.copySelectedText();
+        this.delete();
     }
 
     /**
@@ -59,7 +59,7 @@ public class EngineImpl implements Engine {
      */
     @Override
     public void copySelectedText() {
-       this.clipBoard = buffer.substring(this.getSelection().getBeginIndex(), this.getSelection().getEndIndex());
+       this.clipBoard = this.buffer.substring(this.getSelection().getBeginIndex(), this.getSelection().getEndIndex());
     }
 
     /**
@@ -68,7 +68,7 @@ public class EngineImpl implements Engine {
      */
     @Override
     public void pasteClipboard() {
-        buffer.replace(this.getSelection().getBeginIndex(), this.getSelection().getEndIndex(), clipBoard);
+        this.buffer.replace(this.getSelection().getBeginIndex(), this.getSelection().getEndIndex(), clipBoard);
     }
 
     /**
@@ -78,7 +78,7 @@ public class EngineImpl implements Engine {
      */
     @Override
     public void insert(String s) {
-        buffer.replace(this.getSelection().getBeginIndex(), this.getSelection().getEndIndex(), s);
+        this.buffer.replace(this.getSelection().getBeginIndex(), this.getSelection().getEndIndex(), s);
     }
 
     /**
@@ -86,6 +86,6 @@ public class EngineImpl implements Engine {
      */
     @Override
     public void delete() {
-        buffer.delete(this.getSelection().getBeginIndex(), this.getSelection().getEndIndex());
+        this.buffer.delete(this.getSelection().getBeginIndex(), this.getSelection().getEndIndex());
     }
 }
