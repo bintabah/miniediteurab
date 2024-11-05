@@ -86,6 +86,6 @@ public class EngineImpl implements Engine {
      */
     @Override
     public void delete() {
-
+        buffer.delete(this.getSelection().getBeginIndex(), this.getSelection().getEndIndex());
     }
 }
