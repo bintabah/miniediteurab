@@ -41,6 +41,7 @@ public class EngineImpl implements Engine {
      */
     @Override
     public void cutSelectedText() {
+        this.clipBoard = this.buffer.substring(this.getSelection().getBeginIndex(), this.getSelection().getEndIndex());
         this.buffer.delete(this.getSelection().getBeginIndex(), this.getSelection().getEndIndex());
     }
 
