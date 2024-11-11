@@ -26,7 +26,7 @@ class EngineTest {
         assertEquals(0,selection.getBeginIndex());
         assertEquals(selection.getBufferBeginIndex(),selection.getBeginIndex());
         assertEquals("",engine.getBufferContents());
-        engine.insert("abcdedf");
+        engine.insert("abcdef");
         selection.setBeginIndex(0);
         selection.setEndIndex(5);
         assertEquals(0,selection.getBeginIndex());
@@ -36,8 +36,8 @@ class EngineTest {
     @Test
     void getBufferContents() {
         assertEquals("", engine.getBufferContents());
-        engine.insert("abcdedf");
-        assertEquals("abcdedf", engine.getBufferContents());
+        engine.insert("abcdef");
+        assertEquals("abcdef", engine.getBufferContents());
     }
 
     @Test
@@ -45,7 +45,7 @@ class EngineTest {
         assertEquals("", engine.getClipboardContents());
         engine.copySelectedText();
         assertEquals("", engine.getClipboardContents());
-        engine.insert("abcdedf");
+        engine.insert("abcdef");
         selection.setBeginIndex(0);
         selection.setEndIndex(5);
         engine.copySelectedText();
