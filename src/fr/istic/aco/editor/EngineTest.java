@@ -69,6 +69,11 @@ class EngineTest {
         selection.setEndIndex(5);
         engine.copySelectedText();
         assertEquals("abcde", engine.getClipboardContents());
+        assertEquals("abcdef", engine.getBufferContents());
+        selection.setBeginIndex(1);
+        selection.setEndIndex(1);
+        engine.copySelectedText();
+        assertEquals("", engine.getClipboardContents());
     }
 
     @Test
@@ -77,8 +82,13 @@ class EngineTest {
         selection.setBeginIndex(0);
         selection.setEndIndex(5);
         engine.copySelectedText();
-        selection.setBeginIndex(4);
+        selection.setEndIndex(6);
+        selection.setBeginIndex(6);
         engine.pasteClipboard();
-        assertEquals("abcdabcdef", engine.getBufferContents());
+        assertEquals("abcdefabcde", engine.getBufferContents());
+        selection.setBeginIndex(1);
+        selection.setEndIndex(1);
+        engine.insert(" HADJA ");
+        assertEquals("a HADJA bcdefabcde", engine.getBufferContents());
     }
 }
