@@ -1,14 +1,16 @@
 package fr.istic.aco.editor;
 
-public class SelectionChange {
+public class SelectionChange implements Command {
     private Engine engine;
+    private UserInterface userInterface;
 
-    public SelectionChange(Selection selection, Engine engine) {
+    public SelectionChange(Engine engine, UserInterface userInterface) {
         this.engine = engine;
+        this.userInterface = userInterface;
     }
 
     public void execute() {
-        engine.getSelection().setBeginIndex(0);
-        engine.getSelection().setEndIndex(0);
+        engine.getSelection().setBeginIndex(userInterface.getBegin());
+        engine.getSelection().setEndIndex(userInterface.getEnd());
     }
 }
