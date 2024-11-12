@@ -5,7 +5,7 @@ public class Insert implements Command {
     private UserInterface userInterface;
 
     public Insert(Engine engine, UserInterface userInterface) {
-        this.engine = Engine;
+        this.engine = engine;
         this.userInterface = userInterface;
     }
 
@@ -13,6 +13,4 @@ public class Insert implements Command {
     public void execute() {
         this.engine.insert(this.userInterface.getText());
     }
-
-    
 }
