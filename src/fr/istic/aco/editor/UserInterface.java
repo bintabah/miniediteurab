@@ -1,8 +1,34 @@
 package fr.istic.aco.editor;
 
+import java.io.InputStream;
+
 public interface UserInterface {
+    /**
+     * Retrieves the beginning index or position.
+     *
+     * @return the beginning index as an integer
+     */
+    public int getBegin();
+
+    /**
+     * Retrieves the ending index or position.
+     *
+     * @return the ending index as an integer
+     */
+    public int getEnd();
+
+    /**
+     * Sets the beginning index or position.
+     *
+     * @param start the beginning index as an integer
+     */
     public void setBegin(int start);
 
+    /**
+     * Sets the ending index or position.
+     *
+     * @param end the ending index as an integer
+     */
     public void setEnd(int end);
 
     /*
@@ -20,7 +46,7 @@ public interface UserInterface {
      */
     public void playCommand(String id);
 
-    /*
+    /**
      * Registers a new keyword/command pair
      *
      * @param keyword a non-null String
@@ -28,4 +54,19 @@ public interface UserInterface {
      * @throws java.lang.IllegalArgumentException for null parameters
      */
     public void addCommand(String keyword, Command cmd);
+
+    /*
+     * To set the input stream
+     */
+    public void setReadStream(InputStream inputStream);
+
+    /*
+     * To run the invoker loop
+     */
+    public void runInvokerLoop();
+
+    /*
+     * To stop the invoker loop
+     */
+    public void stopLoop();
 }
