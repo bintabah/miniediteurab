@@ -1,10 +1,7 @@
 package fr.istic.aco.editor;
 
-import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
-
 import static org.junit.jupiter.api.Assertions.*;
-
 import org.junit.jupiter.api.BeforeEach;
 
 public class UserInterfaceImplTest {
@@ -14,12 +11,14 @@ public class UserInterfaceImplTest {
     private SelectionChange selectionChange;
     private Engine engine;
     private Selection selection;
+    private Command deleteCommand;
 
     @BeforeEach
     void setUp() {
         userInterface = new UserInterfaceImpl();
-        copyCommand = new CopySelectedText(engine);
         engine = new EngineImpl();
+        copyCommand = new CopySelectedText(engine);
+        deleteCommand = new Delete(engine);
         selection = engine.getSelection();
         insertCommand = new Insert(engine, userInterface);
         selectionChange = new SelectionChange(engine, userInterface);
@@ -27,6 +26,7 @@ public class UserInterfaceImplTest {
         userInterface.addCommand("copy", copyCommand);
         userInterface.addCommand("insert", insertCommand);
         userInterface.addCommand("selection", selectionChange);
+        userInterface.addCommand("delete", deleteCommand);
     }
 
     @Test
@@ -39,5 +39,19 @@ public class UserInterfaceImplTest {
         userInterface.setEnd(2);
         userInterface.playCommand("selection");
         assertEquals(1, engine.getSelection().getBeginIndex());
+    }
+
+    @Test
+    public void deleteText() {
+        userInterface.setText("salut");
+        userInterface.playCommand("insert");
+        userInterface.setBegin(1);
+        userInterface.setEnd(2);
+        userInterface.playCommand("selection");
+        userInterface.playCommand("delete");
+        assertEquals("slut", engine.getBufferContents());
+        userInterface.setText(" HADJA ");
+        userInterface.playCommand("insert");
+        assertEquals("s HADJA lut", engine.getBufferContents());
     }
 }

@@ -79,7 +79,7 @@ public class EngineImpl implements Engine {
     @Override
     public void insert(String s) {
         this.buffer.replace(this.getSelection().getBeginIndex(), this.getSelection().getEndIndex(), s);
-        this.getSelection().setEndIndex(this.getSelection().getBeginIndex() + s.length());
+        this.getSelection().setEndIndex(this.getSelection().getEndIndex() + s.length());
         this.getSelection().setBeginIndex(this.getSelection().getBeginIndex() + s.length());
     }
 
@@ -89,5 +89,9 @@ public class EngineImpl implements Engine {
     @Override
     public void delete() {
         this.buffer.delete(this.getSelection().getBeginIndex(), this.getSelection().getEndIndex());
+        int start = this.getSelection().getBeginIndex();
+        int end = this.getSelection().getEndIndex();
+
+        this.getSelection().setEndIndex(this.getSelection().getEndIndex() - (end - start));
     }
 }
