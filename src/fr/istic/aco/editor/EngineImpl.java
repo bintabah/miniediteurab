@@ -79,6 +79,8 @@ public class EngineImpl implements Engine {
     @Override
     public void insert(String s) {
         this.buffer.replace(this.getSelection().getBeginIndex(), this.getSelection().getEndIndex(), s);
+        this.getSelection().setEndIndex(this.getSelection().getBeginIndex() + s.length());
+        this.getSelection().setBeginIndex(this.getSelection().getBeginIndex() + s.length());
     }
 
     /**
