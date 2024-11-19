@@ -41,6 +41,11 @@ public class UserInterfaceImplTest {
         userInterface.setEnd(2);
         userInterface.playCommand("selection");
         assertEquals(1, engine.getSelection().getBeginIndex());
+        userInterface.setText(" bisous ");
+        userInterface.playCommand("insert");
+        assertEquals("s bisous lut", engine.getBufferContents());
+        assertEquals(9, engine.getSelection().getEndIndex());
+        assertEquals(9,engine.getSelection().getBeginIndex());
     }
 
     @Test
