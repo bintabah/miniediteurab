@@ -69,6 +69,9 @@ public class EngineImpl implements Engine {
     @Override
     public void pasteClipboard() {
         this.buffer.replace(this.getSelection().getBeginIndex(), this.getSelection().getEndIndex(), clipBoard);
+        int begin = this.getSelection().getBeginIndex() + clipBoard.length();
+        this.getSelection().setEndIndex(begin);
+        this.getSelection().setBeginIndex(begin);
     }
 
     /**
@@ -79,8 +82,9 @@ public class EngineImpl implements Engine {
     @Override
     public void insert(String s) {
         this.buffer.replace(this.getSelection().getBeginIndex(), this.getSelection().getEndIndex(), s);
-        this.getSelection().setEndIndex(this.getSelection().getEndIndex() + s.length());
-        this.getSelection().setBeginIndex(this.getSelection().getBeginIndex() + s.length());
+        int begin = this.getSelection().getBeginIndex() + s.length();
+        this.getSelection().setEndIndex(begin);
+        this.getSelection().setBeginIndex(begin);
     }
 
     /**

@@ -10,6 +10,7 @@ public class UserInterfaceImplTest {
     private Insert insertCommand;
     private SelectionChange selectionChange;
     private Command cutCommand;
+    private Command pasteCommand;
 
     private Engine engine;
     private Command deleteCommand;
@@ -23,12 +24,14 @@ public class UserInterfaceImplTest {
         insertCommand = new Insert(engine, userInterface);
         selectionChange = new SelectionChange(engine, userInterface);
         cutCommand = new CutSelectedText(engine);
+        pasteCommand = new PasteClipboard(engine);
 
         userInterface.addCommand("copy", copyCommand);
         userInterface.addCommand("insert", insertCommand);
-        userInterface.addCommand("selection", selectionChange);
+        userInterface.addCommand("select", selectionChange);
         userInterface.addCommand("delete", deleteCommand);
         userInterface.addCommand("cut", cutCommand);
+        userInterface.addCommand("paste", pasteCommand);
     }
 
     @Test
@@ -37,15 +40,20 @@ public class UserInterfaceImplTest {
         userInterface.playCommand("insert");
         assertEquals("salut", engine.getBufferContents());
         assertEquals(5, engine.getSelection().getEndIndex());
+        assertEquals(5, engine.getSelection().getBeginIndex());
         userInterface.setBegin(1);
         userInterface.setEnd(2);
-        userInterface.playCommand("selection");
+        userInterface.playCommand("select");
         assertEquals(1, engine.getSelection().getBeginIndex());
         userInterface.setText(" bisous ");
         userInterface.playCommand("insert");
         assertEquals("s bisous lut", engine.getBufferContents());
         assertEquals(9, engine.getSelection().getEndIndex());
-        assertEquals(9,engine.getSelection().getBeginIndex());
+        userInterface.setBegin(13);
+        userInterface.setEnd(13);
+        userInterface.playCommand("select");
+        userInterface.setText(" FIN");
+        userInterface.playCommand("insert");
     }
 
     @Test
@@ -54,7 +62,7 @@ public class UserInterfaceImplTest {
         userInterface.playCommand("insert");
         userInterface.setBegin(1);
         userInterface.setEnd(2);
-        userInterface.playCommand("selection");
+        userInterface.playCommand("select");
         userInterface.playCommand("delete");
         assertEquals("slut", engine.getBufferContents());
         userInterface.setText(" HADJA ");
@@ -68,7 +76,7 @@ public class UserInterfaceImplTest {
         userInterface.playCommand("insert");
         userInterface.setBegin(1);
         userInterface.setEnd(2);
-        userInterface.playCommand("selection");
+        userInterface.playCommand("select");
         assertEquals("salut", engine.getBufferContents());
         assertEquals(1, engine.getSelection().getBeginIndex());
         userInterface.playCommand("copy");
@@ -82,11 +90,35 @@ public class UserInterfaceImplTest {
         userInterface.playCommand("insert");
         userInterface.setBegin(1);
         userInterface.setEnd(2);
-        userInterface.playCommand("selection");
+        userInterface.playCommand("select");
         assertEquals("salut", engine.getBufferContents());
         userInterface.playCommand("cut");
         assertEquals("slut", engine.getBufferContents());
         assertEquals("a", engine.getClipboardContents());
-        
+    }
+
+    @Test
+    public void pasteText(){
+        userInterface.setText("hello");
+        userInterface.playCommand("insert");
+        userInterface.setBegin(1);
+        userInterface.setEnd(2);
+        userInterface.playCommand("select");
+        userInterface.playCommand("copy");
+        userInterface.setEnd(5);
+        userInterface.setBegin(5);
+        userInterface.playCommand("select");
+        userInterface.playCommand("paste");
+        assertEquals("helloe", engine.getBufferContents());
+        assertEquals(6, engine.getSelection().getBeginIndex());
+        assertEquals(6, engine.getSelection().getEndIndex());
+        userInterface.setBegin(5);
+        userInterface.playCommand("select");
+        userInterface.playCommand("cut");
+        userInterface.setBegin(0);
+        userInterface.setEnd(0);
+        userInterface.playCommand("select");
+        userInterface.playCommand("paste");
+        assertEquals("ehello", engine.getBufferContents());
     }
 }
