@@ -38,6 +38,9 @@ public class UserInterfaceImplTest {
     public void insertText() {
         userInterface.setText("salut");
         userInterface.playCommand("insert");
+
+        assertEquals(5, engine.getSelection().getBufferEndIndex());
+
         assertEquals("salut", engine.getBufferContents());
         assertEquals(5, engine.getSelection().getEndIndex());
         assertEquals(5, engine.getSelection().getBeginIndex());
@@ -49,8 +52,11 @@ public class UserInterfaceImplTest {
         userInterface.playCommand("insert");
         assertEquals("s bisous lut", engine.getBufferContents());
         assertEquals(9, engine.getSelection().getEndIndex());
-        userInterface.setBegin(13);
-        userInterface.setEnd(13);
+
+        assertEquals(12, engine.getSelection().getBufferEndIndex());
+
+        userInterface.setBegin(12);
+        userInterface.setEnd(12);
         userInterface.playCommand("select");
         userInterface.setText(" FIN");
         userInterface.playCommand("insert");
@@ -113,12 +119,19 @@ public class UserInterfaceImplTest {
         assertEquals(6, engine.getSelection().getBeginIndex());
         assertEquals(6, engine.getSelection().getEndIndex());
         userInterface.setBegin(5);
+        userInterface.setEnd(6);
         userInterface.playCommand("select");
         userInterface.playCommand("cut");
+
+        assertEquals("e", engine.getClipboardContents());
+
         userInterface.setBegin(0);
         userInterface.setEnd(0);
         userInterface.playCommand("select");
+        assertEquals(0, engine.getSelection().getBeginIndex());
+        assertEquals(0, engine.getSelection().getEndIndex());
         userInterface.playCommand("paste");
         assertEquals("ehello", engine.getBufferContents());
+        assertEquals(1, engine.getSelection().getBeginIndex());
     }
 }
