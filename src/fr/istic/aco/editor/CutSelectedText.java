@@ -10,6 +10,5 @@ public class CutSelectedText implements Command {
     @Override
     public void execute() {
         engine.cutSelectedText();
-    }
-    
+    }    
 }
