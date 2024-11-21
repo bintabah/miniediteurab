@@ -34,7 +34,7 @@ public class Editor {
     /**
      * Main entry point
      */
-    public static void main() {
+    public static void main(String[] args) {
         Editor client = new Editor();
         client.run();
     }
