@@ -20,6 +20,7 @@ public class Insert implements Command {
         }
     }
 
+    @Override
     public Memento getMemento() {
         this.m = new InsertMemento(this.userInterface.getText());
         return m;

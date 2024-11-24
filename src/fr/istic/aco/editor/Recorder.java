@@ -30,4 +30,9 @@ public interface Recorder {
     */
    public void save(Command C);
 
+   /**
+    * Checks if the recorder is currently recording commands.
+    * @return true if the recorder is recording, false otherwise.
+    */
+   public boolean isRecording();
 }
