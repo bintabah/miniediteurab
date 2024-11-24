@@ -1,0 +1,69 @@
+package fr.istic.aco.editor;
+
+import java.util.ArrayList;
+import java.util.List;
+import java.util.Map;
+
+/**
+ * class Recorder - Manages the recording and replaying of commands.
+ */
+public class RecorderImpl {
+   private boolean recording;
+   private boolean replaying;
+   private List<Pair<Command, Memento>> commands;
+
+   /**
+    * Default constructor.
+    */
+   public RecorderImpl() {
+      this.recording = false;
+      this.replaying = false;
+      this.commands = new ArrayList<>();
+   }
+
+   /**
+    * Starts a new command recording.
+    */
+   public void start() {
+      this.recording = true;
+   }
+
+   /**
+    * Checks if the recorder is currently recording commands.
+    * @return true if the recorder is recording, false otherwise.
+    */
+   public boolean isRecording() {
+      return recording;
+   }
+
+   /**
+    * Checks if the recorder is currently replaying commands.
+    * @return true if the recorder is replaying, false otherwise.
+    */
+   public boolean isReplaying() {
+      return replaying;
+   }
+
+   /**
+    * Stops the current command recording.
+    */
+   public void stop() {
+      this.recording = false;
+   }
+
+   /**
+    * Replays the recorded commands in the order they were saved.
+    */
+   public void replay() {
+      // TODO implement here
+   }
+
+   /**
+    * Saves a command to the current recording.
+    *
+    * @param C The command to save.
+    */
+   public void save(Command c) {
+      commands.add(new Pair<>(c, c.getMemento()));
+   }
+}
