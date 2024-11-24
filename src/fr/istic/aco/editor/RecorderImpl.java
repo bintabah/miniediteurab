@@ -7,7 +7,7 @@ import java.util.Map;
 /**
  * class Recorder - Manages the recording and replaying of commands.
  */
-public class RecorderImpl {
+public class RecorderImpl implements Recorder {
    private boolean recording;
    private boolean replaying;
    private List<Pair<Command, Memento>> commands;
@@ -65,5 +65,9 @@ public class RecorderImpl {
     */
    public void save(Command c) {
       commands.add(new Pair<>(c, c.getMemento()));
+   }
+
+   public List<Pair<Command, Memento>> getCommands() {
+      return commands;
    }
 }
