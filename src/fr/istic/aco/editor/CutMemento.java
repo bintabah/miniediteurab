@@ -1,13 +1,19 @@
 package fr.istic.aco.editor;
 
 public class CutMemento implements Memento {
-    private String text;
+    private int begin;
+    private int end;
 
-    public CutMemento(String text) {
-        this.text = text;
+    public CutMemento(int begin, int end) {
+        this.begin = begin;
+        this.end = end;
     }
 
-    public String getText() {
-        return text;
+    public int getBegin() {
+        return begin;
+    }
+
+    public int getEnd() {
+        return end;
     }
 }
