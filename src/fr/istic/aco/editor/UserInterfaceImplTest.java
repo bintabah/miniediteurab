@@ -25,7 +25,7 @@ public class UserInterfaceImplTest {
         deleteCommand = new Delete(engine);
         insertCommand = new Insert(engine, userInterface, recorder);
         selectionChange = new SelectionChange(engine, userInterface);
-        cutCommand = new CutSelectedText(engine);
+        cutCommand = new CutSelectedText(engine, recorder);
         pasteCommand = new PasteClipboard(engine);
 
         userInterface.addCommand("copy", copyCommand);
