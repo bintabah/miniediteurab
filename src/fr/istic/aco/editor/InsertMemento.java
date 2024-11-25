@@ -1,6 +1,6 @@
 package fr.istic.aco.editor;
 
-public class InsertMemento implements Memento{
+public class InsertMemento implements Memento {
     private String text;
 
     public InsertMemento(String text) {
@@ -10,5 +10,4 @@ public class InsertMemento implements Memento{
     public String getText() {
         return text;
     }
-    
 }
