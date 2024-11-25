@@ -8,6 +8,7 @@ public class RecorderImplTest {
     private Engine engine;
     private UserInterface userInterface;
     private Command insert;
+    private Command cutCommand;
 
     @BeforeEach
     void setUp() {
@@ -15,8 +16,10 @@ public class RecorderImplTest {
         this.engine = new EngineImpl();
         this.userInterface = new UserInterfaceImpl();
         this.insert = new Insert(engine, userInterface, recorder);
+        this.cutCommand = new CutSelectedText(engine, recorder);
 
         userInterface.addCommand("insert", insert);
+        userInterface.addCommand("cut", cutCommand);
     }
 
     @Test
@@ -37,8 +40,10 @@ public class RecorderImplTest {
         recorder.start();
         userInterface.playCommand("insert");
         assertEquals(insert, recorder.getCommands().get(0).getFirst());
+        userInterface.playCommand("cut");
+        assertEquals(cutCommand, recorder.getCommands().get(1).getFirst());
         recorder.stop();
         assertFalse(recorder.isRecording());
-        assertEquals(1, recorder.getCommands().size());
+        assertEquals(2, recorder.getCommands().size());
     }
 }

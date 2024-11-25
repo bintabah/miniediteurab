@@ -21,7 +21,7 @@ public class UserInterfaceImplTest {
         userInterface = new UserInterfaceImpl();
         engine = new EngineImpl();
         recorder = new RecorderImpl();
-        copyCommand = new CopySelectedText(engine);
+        copyCommand = new CopySelectedText(engine, recorder);
         deleteCommand = new Delete(engine);
         insertCommand = new Insert(engine, userInterface, recorder);
         selectionChange = new SelectionChange(engine, userInterface);
