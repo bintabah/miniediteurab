@@ -10,5 +10,6 @@ public class CopySelectedText implements Command {
     @Override
     public void execute() {
         this.engine.copySelectedText();
+        System.out.println("Selection copied!" + "\n");
     }
 }

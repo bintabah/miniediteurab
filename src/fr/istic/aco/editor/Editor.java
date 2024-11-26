@@ -10,12 +10,14 @@ public class Editor {
      * Runs the editor
      */
     private void run() {
-        Logger.getGlobal().info("Starting...");
+        System.out.println("\n" + ".......... Mini-Editeur AB .........." + "\n");
         userInterface = new UserInterfaceImpl();
         engine = new EngineImpl();
 
         userInterface.setReadStream(System.in);
         configureCommands();
+
+        System.out.println("BufferContents = " + "\n");
         userInterface.runInvokerLoop();
     }
 
@@ -23,12 +25,12 @@ public class Editor {
      * Define the commands
      */
     private void configureCommands() {
-        userInterface.addCommand("CopySelectedText", new CopySelectedText(engine));
-        userInterface.addCommand("CutSelectedText", new CutSelectedText(engine));
-        userInterface.addCommand("Delete", new Delete(engine));
-        userInterface.addCommand("Insert", new Insert(engine, userInterface));
-        userInterface.addCommand("PasteClipboard", new PasteClipboard(engine));
-        userInterface.addCommand("SelectionChange", new SelectionChange(engine, userInterface));
+        userInterface.addCommand("copy", new CopySelectedText(engine));
+        userInterface.addCommand("cut", new CutSelectedText(engine));
+        userInterface.addCommand("delete", new Delete(engine));
+        userInterface.addCommand("insert", new Insert(engine, userInterface));
+        userInterface.addCommand("paste", new PasteClipboard(engine));
+        userInterface.addCommand("select", new SelectionChange(engine, userInterface));
     }
 
     /**

@@ -12,5 +12,6 @@ public class SelectionChange implements Command {
     public void execute() {
         engine.getSelection().setBeginIndex(userInterface.getBegin());
         engine.getSelection().setEndIndex(userInterface.getEnd());
+        System.out.println("Selection done!" + "\n");
     }
 }

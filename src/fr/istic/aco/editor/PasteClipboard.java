@@ -10,5 +10,7 @@ public class PasteClipboard implements Command {
     @Override
     public void execute() {
         engine.pasteClipboard();
+        System.out.println("Clipboard pasted!");
+        System.out.println("BufferContents = " + this.engine.getBufferContents() + "\n");
     }
 }

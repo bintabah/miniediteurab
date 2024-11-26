@@ -1,11 +1,10 @@
 package fr.istic.aco.editor;
 
-import java.io.BufferedReader;
 import java.io.IOException;
 import java.io.InputStream;
-import java.io.InputStreamReader;
 import java.util.HashMap;
 import java.util.Map;
+import java.util.Scanner;
 
 public class UserInterfaceImpl implements UserInterface {
     private String text;
@@ -14,8 +13,7 @@ public class UserInterfaceImpl implements UserInterface {
 
     private boolean stopLoop;
     private Map<String, Command> commands;
-    private InputStream inputStream;
-    private BufferedReader bufferedReader;
+    private Scanner scanner;
 
     public UserInterfaceImpl() {
         this.text = "";
@@ -23,8 +21,7 @@ public class UserInterfaceImpl implements UserInterface {
         this.end = 0;
         this.stopLoop = false;
         this.commands = new HashMap<>();
-        this.inputStream = null;
-        this.bufferedReader = null;
+        this.scanner = null;
     }
 
     /**
@@ -98,8 +95,7 @@ public class UserInterfaceImpl implements UserInterface {
         if(inputStream == null) {
             throw new IllegalArgumentException("null inputStream");
         }
-        this.inputStream = inputStream;
-        this.bufferedReader = new BufferedReader(new InputStreamReader(inputStream));
+        this.scanner = new Scanner(inputStream);
     }
 
     /*
@@ -108,20 +104,50 @@ public class UserInterfaceImpl implements UserInterface {
     @Override
     public void runInvokerLoop() {
         while (!stopLoop) {
-            String userInput = null;
+            String userInputLine = null;
+            String cmd = null;
+            String arg1 = null;
+            String arg2 = null;
+
             try {
-                userInput = readUserInput();
+                userInputLine = readUserInput();
+                Scanner scan = new Scanner(userInputLine);
+                if (scan.hasNext()) {
+                    cmd = scan.next();
+                }
+                if (scan.hasNext()) {
+                    arg1 = scan.next();
+                }
+                if (scan.hasNext()) {
+                    arg2 = scan.next();
+                }
             } catch (IOException e) {
                 e.printStackTrace();
             }
-            if(userInput == null) {
+
+            if (userInputLine == null) {
                 stopLoop = true;
                 break;
             }
-            Command cmdToExecute = commands.get(userInput);
+
+            Command cmdToExecute = commands.get(cmd);
             if (cmdToExecute != null) {
+                switch (cmd) {
+                    case "insert":
+                        this.setText(arg1);
+                        break;
+
+                    case "select":
+                        this.setBegin(Integer.parseInt(arg1));
+                        this.setEnd(Integer.parseInt(arg2));
+                        break;
+
+                    default:
+                        break;
+                }
                 cmdToExecute.execute();
             }
+
         }
     }
 
@@ -137,7 +163,10 @@ public class UserInterfaceImpl implements UserInterface {
      * Reads the user input
      */
     private String readUserInput() throws IOException {
-        return bufferedReader.readLine();
+        if(scanner == null) {
+            throw new IllegalArgumentException("null scanner");
+        }
+        return scanner.nextLine();
     }
 
     /**
