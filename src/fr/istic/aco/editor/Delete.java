@@ -11,6 +11,9 @@ public class Delete implements Command {
 
     public void execute() {
         engine.delete();
+        System.out.println("Selection deleted!");
+        System.out.println("BufferContents = " + this.engine.getBufferContents() + "\n");
+
         if(recorder.isRecording()) {
             recorder.save(this);
         }

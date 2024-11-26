@@ -13,6 +13,9 @@ public class CutSelectedText implements Command {
     @Override
     public void execute() {
         engine.cutSelectedText();
+        System.out.println("Selection cutted!");
+        System.out.println("BufferContents = " + this.engine.getBufferContents() + "\n");
+    
         if (recorder.isRecording()) {
             recorder.save(this);
         }

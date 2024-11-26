@@ -1,6 +1,7 @@
 package fr.istic.aco.editor;
 
 import java.io.InputStream;
+import java.util.Scanner;
 
 public interface UserInterface {
     /**
@@ -56,7 +57,7 @@ public interface UserInterface {
     public void addCommand(String keyword, Command cmd);
 
     /*
-     * To set the input stream
+     * To set the scanner to read the input stream
      */
     public void setReadStream(InputStream inputStream);
 

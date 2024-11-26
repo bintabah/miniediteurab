@@ -1,5 +1,7 @@
 package fr.istic.aco.editor;
 
+import java.util.logging.Logger;
+
 public class Insert implements Command {
     private Engine engine;
     private UserInterface userInterface;
@@ -15,6 +17,8 @@ public class Insert implements Command {
     @Override
     public void execute() {
         this.engine.insert(this.userInterface.getText());
+        System.out.println("BufferContents = " + this.engine.getBufferContents() + "\n");
+
         if (recorder.isRecording()) {
             recorder.save(this);
         }

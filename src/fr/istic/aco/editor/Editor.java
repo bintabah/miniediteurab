@@ -11,12 +11,14 @@ public class Editor {
      * Runs the editor
      */
     private void run() {
-        Logger.getGlobal().info("Starting...");
+        System.out.println("\n" + ".......... Mini-Editeur AB .........." + "\n");
         userInterface = new UserInterfaceImpl();
         engine = new EngineImpl();
 
         userInterface.setReadStream(System.in);
         configureCommands();
+
+        System.out.println("BufferContents = " + "\n");
         userInterface.runInvokerLoop();
     }
 
