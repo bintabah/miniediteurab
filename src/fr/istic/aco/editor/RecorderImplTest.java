@@ -9,6 +9,9 @@ public class RecorderImplTest {
     private UserInterface userInterface;
     private Command insert;
     private Command cutCommand;
+    private Command copyCommand;
+    private Command selectionChange;
+    private Command pasteCommand;
 
     @BeforeEach
     void setUp() {
@@ -17,9 +20,15 @@ public class RecorderImplTest {
         this.userInterface = new UserInterfaceImpl();
         this.insert = new Insert(engine, userInterface, recorder);
         this.cutCommand = new CutSelectedText(engine, recorder);
+        this.copyCommand = new CopySelectedText(engine, recorder);
+        this.selectionChange = new SelectionChange(engine, userInterface, recorder);
+        this.pasteCommand = new PasteClipboard(engine,recorder);
 
         userInterface.addCommand("insert", insert);
         userInterface.addCommand("cut", cutCommand);
+        userInterface.addCommand("copy", copyCommand);
+        userInterface.addCommand("select", selectionChange);
+        userInterface.addCommand("paste", pasteCommand);
     }
 
     @Test
@@ -38,12 +47,23 @@ public class RecorderImplTest {
     @Test
     public void testSave() {
         recorder.start();
+        userInterface.setText("salut");
         userInterface.playCommand("insert");
         assertEquals(insert, recorder.getCommands().get(0).getFirst());
+        userInterface.setBegin(1);
+        userInterface.setEnd(2);
+        userInterface.playCommand("select");
+        assertEquals(selectionChange, recorder.getCommands().get(1).getFirst());
         userInterface.playCommand("cut");
-        assertEquals(cutCommand, recorder.getCommands().get(1).getFirst());
+        assertEquals(cutCommand, recorder.getCommands().get(2).getFirst());
+        userInterface.setBegin(5);
+        userInterface.setEnd(5);
+        userInterface.playCommand("paste");
+        assertEquals(pasteCommand, recorder.getCommands().get(3).getFirst());
+        userInterface.playCommand("copy");
+        assertEquals(copyCommand, recorder.getCommands().get(4).getFirst());
         recorder.stop();
         assertFalse(recorder.isRecording());
-        assertEquals(2, recorder.getCommands().size());
+        assertEquals(5, recorder.getCommands().size());
     }
 }
