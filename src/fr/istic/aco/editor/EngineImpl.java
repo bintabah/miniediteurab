@@ -95,7 +95,6 @@ public class EngineImpl implements Engine {
         this.buffer.delete(this.getSelection().getBeginIndex(), this.getSelection().getEndIndex());
         int start = this.getSelection().getBeginIndex();
         int end = this.getSelection().getEndIndex();
-
         this.getSelection().setEndIndex(this.getSelection().getEndIndex() - (end - start));
     }
 }

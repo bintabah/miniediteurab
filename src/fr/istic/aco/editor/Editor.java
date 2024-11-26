@@ -5,6 +5,7 @@ import java.util.logging.Logger;
 public class Editor {
     private UserInterface userInterface;
     private Engine engine;
+    private Recorder recorder;
 
     /**
      * Runs the editor
@@ -25,12 +26,12 @@ public class Editor {
      * Define the commands
      */
     private void configureCommands() {
-        userInterface.addCommand("copy", new CopySelectedText(engine));
-        userInterface.addCommand("cut", new CutSelectedText(engine));
-        userInterface.addCommand("delete", new Delete(engine));
-        userInterface.addCommand("insert", new Insert(engine, userInterface));
-        userInterface.addCommand("paste", new PasteClipboard(engine));
-        userInterface.addCommand("select", new SelectionChange(engine, userInterface));
+        userInterface.addCommand("CopySelectedText", new CopySelectedText(engine, recorder));
+        userInterface.addCommand("CutSelectedText", new CutSelectedText(engine, recorder));
+        userInterface.addCommand("Delete", new Delete(engine, recorder));
+        userInterface.addCommand("Insert", new Insert(engine, userInterface,recorder));
+        userInterface.addCommand("PasteClipboard", new PasteClipboard(engine, recorder));
+        userInterface.addCommand("SelectionChange", new SelectionChange(engine, userInterface, recorder));
     }
 
     /**

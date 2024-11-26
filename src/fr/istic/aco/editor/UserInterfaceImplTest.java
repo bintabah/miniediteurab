@@ -6,25 +6,27 @@ import org.junit.jupiter.api.BeforeEach;
 
 public class UserInterfaceImplTest {
     private UserInterface userInterface;
-    private CopySelectedText copyCommand;
-    private Insert insertCommand;
-    private SelectionChange selectionChange;
+    private Engine engine;
+    private Recorder recorder;
+
+    private Command copyCommand;
+    private Command insertCommand;
+    private Command selectionChange;
     private Command cutCommand;
     private Command pasteCommand;
-
-    private Engine engine;
     private Command deleteCommand;
 
     @BeforeEach
     void setUp() {
         userInterface = new UserInterfaceImpl();
         engine = new EngineImpl();
-        copyCommand = new CopySelectedText(engine);
-        deleteCommand = new Delete(engine);
-        insertCommand = new Insert(engine, userInterface);
-        selectionChange = new SelectionChange(engine, userInterface);
-        cutCommand = new CutSelectedText(engine);
-        pasteCommand = new PasteClipboard(engine);
+        recorder = new RecorderImpl();
+        copyCommand = new CopySelectedText(engine, recorder);
+        deleteCommand = new Delete(engine,recorder);
+        insertCommand = new Insert(engine, userInterface, recorder);
+        selectionChange = new SelectionChange(engine, userInterface, recorder);
+        cutCommand = new CutSelectedText(engine, recorder);
+        pasteCommand = new PasteClipboard(engine, recorder);
 
         userInterface.addCommand("copy", copyCommand);
         userInterface.addCommand("insert", insertCommand);
