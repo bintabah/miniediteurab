@@ -1,4 +1,10 @@
-package fr.istic.aco.editor;
+package fr.istic.aco.editor.commands;
+
+import fr.istic.aco.editor.Engine;
+import fr.istic.aco.editor.Recorder;
+import fr.istic.aco.editor.Selection;
+import fr.istic.aco.editor.mementos.CutMemento;
+import fr.istic.aco.editor.mementos.Memento;
 
 public class CutSelectedText implements Command {
     private Engine engine;

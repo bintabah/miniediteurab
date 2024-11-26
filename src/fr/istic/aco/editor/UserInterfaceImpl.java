@@ -6,6 +6,8 @@ import java.util.HashMap;
 import java.util.Map;
 import java.util.Scanner;
 
+import fr.istic.aco.editor.commands.Command;
+
 public class UserInterfaceImpl implements UserInterface {
     private String text;
     private int begin;

@@ -1,10 +1,10 @@
-package fr.istic.aco.editor;
+package fr.istic.aco.editor.mementos;
 
-public class PasteClipboardMemento implements Memento {
+public class SelectionChangeMemento implements Memento {
     private int begin;
     private int end;
 
-    public PasteClipboardMemento(int begin, int end) {
+    public SelectionChangeMemento(int begin, int end) {
         this.begin = begin;
         this.end = end;
     }

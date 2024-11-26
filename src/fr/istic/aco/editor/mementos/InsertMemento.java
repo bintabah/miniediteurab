@@ -1,4 +1,4 @@
-package fr.istic.aco.editor;
+package fr.istic.aco.editor.mementos;
 
 public class InsertMemento implements Memento {
     private String text;

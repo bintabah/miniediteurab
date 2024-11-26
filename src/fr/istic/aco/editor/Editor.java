@@ -2,6 +2,13 @@ package fr.istic.aco.editor;
 
 import java.util.logging.Logger;
 
+import fr.istic.aco.editor.commands.CopySelectedText;
+import fr.istic.aco.editor.commands.CutSelectedText;
+import fr.istic.aco.editor.commands.Delete;
+import fr.istic.aco.editor.commands.Insert;
+import fr.istic.aco.editor.commands.PasteClipboard;
+import fr.istic.aco.editor.commands.SelectionChange;
+
 public class Editor {
     private UserInterface userInterface;
     private Engine engine;

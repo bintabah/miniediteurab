@@ -1,5 +1,7 @@
 package fr.istic.aco.editor;
 
+import fr.istic.aco.editor.commands.Command;
+
 /**
  * Interface Recorder - Gère l'enregistrement et la relecture des commandes.
  */

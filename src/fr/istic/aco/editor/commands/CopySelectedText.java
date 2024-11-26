@@ -1,4 +1,9 @@
-package fr.istic.aco.editor;
+package fr.istic.aco.editor.commands;
+
+import fr.istic.aco.editor.Engine;
+import fr.istic.aco.editor.Recorder;
+import fr.istic.aco.editor.mementos.CopyMemento;
+import fr.istic.aco.editor.mementos.Memento;
 
 public class CopySelectedText implements Command {
     private Engine engine;

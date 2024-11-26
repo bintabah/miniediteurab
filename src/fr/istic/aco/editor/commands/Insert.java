@@ -1,6 +1,12 @@
-package fr.istic.aco.editor;
+package fr.istic.aco.editor.commands;
 
 import java.util.logging.Logger;
+
+import fr.istic.aco.editor.Engine;
+import fr.istic.aco.editor.Recorder;
+import fr.istic.aco.editor.UserInterface;
+import fr.istic.aco.editor.mementos.InsertMemento;
+import fr.istic.aco.editor.mementos.Memento;
 
 public class Insert implements Command {
     private Engine engine;

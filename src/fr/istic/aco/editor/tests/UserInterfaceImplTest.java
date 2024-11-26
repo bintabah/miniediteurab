@@ -1,6 +1,21 @@
-package fr.istic.aco.editor;
+package fr.istic.aco.editor.tests;
 
 import org.junit.jupiter.api.Test;
+
+import fr.istic.aco.editor.Engine;
+import fr.istic.aco.editor.EngineImpl;
+import fr.istic.aco.editor.Recorder;
+import fr.istic.aco.editor.RecorderImpl;
+import fr.istic.aco.editor.UserInterface;
+import fr.istic.aco.editor.UserInterfaceImpl;
+import fr.istic.aco.editor.commands.Command;
+import fr.istic.aco.editor.commands.CopySelectedText;
+import fr.istic.aco.editor.commands.CutSelectedText;
+import fr.istic.aco.editor.commands.Delete;
+import fr.istic.aco.editor.commands.Insert;
+import fr.istic.aco.editor.commands.PasteClipboard;
+import fr.istic.aco.editor.commands.SelectionChange;
+
 import static org.junit.jupiter.api.Assertions.*;
 import org.junit.jupiter.api.BeforeEach;
 
@@ -113,9 +128,11 @@ public class UserInterfaceImplTest {
         userInterface.setEnd(2);
         userInterface.playCommand("select");
         userInterface.playCommand("copy");
+        assertEquals("hello", engine.getBufferContents());
         userInterface.setEnd(5);
         userInterface.setBegin(5);
         userInterface.playCommand("select");
+        assertEquals("hello", engine.getBufferContents());
         userInterface.playCommand("paste");
         assertEquals("helloe", engine.getBufferContents());
         assertEquals(6, engine.getSelection().getBeginIndex());

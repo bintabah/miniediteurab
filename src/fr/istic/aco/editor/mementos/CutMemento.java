@@ -1,4 +1,4 @@
-package fr.istic.aco.editor;
+package fr.istic.aco.editor.mementos;
 
 public class CutMemento implements Memento {
     private int begin;

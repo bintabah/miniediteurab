@@ -1,10 +1,10 @@
-package fr.istic.aco.editor;
+package fr.istic.aco.editor.mementos;
 
-public class CopyMemento implements Memento {
+public class PasteClipboardMemento implements Memento {
     private int begin;
     private int end;
 
-    public CopyMemento(int begin, int end) {
+    public PasteClipboardMemento(int begin, int end) {
         this.begin = begin;
         this.end = end;
     }
@@ -15,4 +15,5 @@ public class CopyMemento implements Memento {
     public int getEndIndex() {
         return end;
     }
+    
 }

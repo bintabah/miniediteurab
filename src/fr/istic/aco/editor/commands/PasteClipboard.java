@@ -1,4 +1,9 @@
-package fr.istic.aco.editor;
+package fr.istic.aco.editor.commands;
+
+import fr.istic.aco.editor.Engine;
+import fr.istic.aco.editor.Recorder;
+import fr.istic.aco.editor.mementos.Memento;
+import fr.istic.aco.editor.mementos.PasteClipboardMemento;
 
 public class PasteClipboard implements Command {
     private Engine engine;
@@ -16,7 +21,6 @@ public class PasteClipboard implements Command {
         System.out.println("Clipboard pasted!");
         System.out.println("BufferContents = " + this.engine.getBufferContents() + "\n");
 
-        this.engine.pasteClipboard();
         if(recorder.isRecording()){
             recorder.save(this);
         }
