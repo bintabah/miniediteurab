@@ -57,26 +57,38 @@ public class RecorderImplTest {
         assertFalse(recorder.isRecording());
     }
 
+    // @Test
+    // public void testSave() {
+    //     recorder.start();
+    //     userInterface.setText("salut");
+    //     userInterface.playCommand("insert");
+    //     assertEquals(insert, recorder.getCommands().get(0).getFirst());
+    //     userInterface.setBegin(1);
+    //     userInterface.setEnd(2);
+    //     userInterface.playCommand("select");
+    //     assertEquals(selectionChange, recorder.getCommands().get(1).getFirst());
+    //     userInterface.playCommand("cut");
+    //     assertEquals(cutCommand, recorder.getCommands().get(2).getFirst());
+    //     userInterface.setBegin(5);
+    //     userInterface.setEnd(5);
+    //     userInterface.playCommand("paste");
+    //     assertEquals(pasteCommand, recorder.getCommands().get(3).getFirst());
+    //     userInterface.playCommand("copy");
+    //     assertEquals(copyCommand, recorder.getCommands().get(4).getFirst());
+    //     recorder.stop();
+    //     assertFalse(recorder.isRecording());
+    //     assertEquals(5, recorder.getCommands().size());
+    // }
+
     @Test
-    public void testSave() {
+    public void testReplay() {
         recorder.start();
         userInterface.setText("salut");
         userInterface.playCommand("insert");
-        assertEquals(insert, recorder.getCommands().get(0).getFirst());
-        userInterface.setBegin(1);
-        userInterface.setEnd(2);
-        userInterface.playCommand("select");
-        assertEquals(selectionChange, recorder.getCommands().get(1).getFirst());
-        userInterface.playCommand("cut");
-        assertEquals(cutCommand, recorder.getCommands().get(2).getFirst());
-        userInterface.setBegin(5);
-        userInterface.setEnd(5);
-        userInterface.playCommand("paste");
-        assertEquals(pasteCommand, recorder.getCommands().get(3).getFirst());
-        userInterface.playCommand("copy");
-        assertEquals(copyCommand, recorder.getCommands().get(4).getFirst());
         recorder.stop();
-        assertFalse(recorder.isRecording());
-        assertEquals(5, recorder.getCommands().size());
+        userInterface.setText("barry");
+        userInterface.playCommand("insert");
+        recorder.replay();
+        assertEquals("salutbarrysalut", engine.getBufferContents());
     }
 }

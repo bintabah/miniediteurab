@@ -58,7 +58,12 @@ public class RecorderImpl implements Recorder {
     * Replays the recorded commands in the order they were saved.
     */
    public void replay() {
-      // TODO implement here
+      this.replaying = true;
+      for (Pair<Command, Memento> pair : commands) {
+         pair.getFirst().setMemento(pair.getSecond());
+         pair.getFirst().execute();
+      }
+      this.replaying = false;
    }
 
    /**
