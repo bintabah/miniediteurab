@@ -4,8 +4,6 @@ import org.junit.jupiter.api.Test;
 
 import fr.istic.aco.editor.Engine;
 import fr.istic.aco.editor.EngineImpl;
-import fr.istic.aco.editor.Recorder;
-import fr.istic.aco.editor.RecorderImpl;
 import fr.istic.aco.editor.UserInterface;
 import fr.istic.aco.editor.UserInterfaceImpl;
 import fr.istic.aco.editor.commands.Command;
@@ -22,7 +20,6 @@ import org.junit.jupiter.api.BeforeEach;
 public class UserInterfaceImplTest {
     private UserInterface userInterface;
     private Engine engine;
-    private Recorder recorder;
 
     private Command copyCommand;
     private Command insertCommand;
@@ -35,13 +32,12 @@ public class UserInterfaceImplTest {
     void setUp() {
         userInterface = new UserInterfaceImpl();
         engine = new EngineImpl();
-        recorder = new RecorderImpl();
-        copyCommand = new CopySelectedText(engine, recorder);
-        deleteCommand = new Delete(engine,recorder);
-        insertCommand = new Insert(engine, userInterface, recorder);
-        selectionChange = new SelectionChange(engine, userInterface, recorder);
-        cutCommand = new CutSelectedText(engine, recorder);
-        pasteCommand = new PasteClipboard(engine, recorder);
+        copyCommand = new CopySelectedText(engine);
+        deleteCommand = new Delete(engine);
+        insertCommand = new Insert(engine, userInterface);
+        selectionChange = new SelectionChange(engine, userInterface);
+        cutCommand = new CutSelectedText(engine);
+        pasteCommand = new PasteClipboard(engine);
 
         userInterface.addCommand("copy", copyCommand);
         userInterface.addCommand("insert", insertCommand);

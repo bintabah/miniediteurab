@@ -1,7 +1,6 @@
 package fr.istic.aco.editor;
 
 import java.io.InputStream;
-import java.util.Scanner;
 
 import fr.istic.aco.editor.commands.Command;
 
