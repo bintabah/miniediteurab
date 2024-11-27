@@ -19,7 +19,7 @@ public class Delete implements Command {
         System.out.println("Selection deleted!");
         System.out.println("BufferContents = " + this.engine.getBufferContents() + "\n");
 
-        if(recorder.isRecording()) {
+        if (recorder.isRecording()) {
             recorder.save(this);
         }
     }
@@ -27,5 +27,10 @@ public class Delete implements Command {
     @Override
     public Memento getMemento() {
         return new DeleteMemento(engine.getSelection().getBeginIndex(), engine.getSelection().getEndIndex());
+    }
+
+    @Override
+    public void setMemento(Memento memento) {
+        engine.delete();
     }
 }

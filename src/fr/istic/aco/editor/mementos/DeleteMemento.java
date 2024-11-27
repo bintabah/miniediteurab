@@ -16,5 +16,4 @@ public class DeleteMemento implements Memento {
     public int getEndIndex() {
         return endIndex;
     }
-    
 }

@@ -31,4 +31,11 @@ public class SelectionChange implements Command {
     public Memento getMemento() {
         return new SelectionChangeMemento(engine.getSelection().getBeginIndex(), engine.getSelection().getEndIndex());
     }
+
+    @Override
+    public void setMemento(Memento memento) {
+        SelectionChangeMemento selectionChangeMemento = (SelectionChangeMemento) memento;
+        engine.getSelection().setBeginIndex(selectionChangeMemento.getBeginIndex());
+        engine.getSelection().setEndIndex(selectionChangeMemento.getEndIndex());
+    }
 }
