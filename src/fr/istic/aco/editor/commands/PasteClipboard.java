@@ -20,9 +20,11 @@ public class PasteClipboard implements Command {
         engine.pasteClipboard();
         System.out.println("Clipboard pasted!");
         System.out.println("BufferContents = " + this.engine.getBufferContents() + "\n");
-
+        
         if(recorder.isRecording()){
             recorder.save(this);
+        }else if(recorder.isReplaying()){
+            System.out.println("Replaying PasteClipboard Command");
         }
     }
 
@@ -30,5 +32,11 @@ public class PasteClipboard implements Command {
     public Memento getMemento(){
          this.m = new PasteClipboardMemento(this.engine.getSelection().getBeginIndex(), this.engine.getSelection().getEndIndex());
          return m;
+    }
+
+    @Override
+    public void setMemento(Memento memento){
+        this.engine.getSelection().setBeginIndex(((PasteClipboardMemento) memento).getBeginIndex());
+        this.engine.getSelection().setEndIndex(((PasteClipboardMemento) memento).getEndIndex());
     }
 }

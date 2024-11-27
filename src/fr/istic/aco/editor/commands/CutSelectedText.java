@@ -5,6 +5,7 @@ import fr.istic.aco.editor.Recorder;
 import fr.istic.aco.editor.Selection;
 import fr.istic.aco.editor.mementos.CutMemento;
 import fr.istic.aco.editor.mementos.Memento;
+import fr.istic.aco.editor.mementos.PasteClipboardMemento;
 
 public class CutSelectedText implements Command {
     private Engine engine;
@@ -31,5 +32,11 @@ public class CutSelectedText implements Command {
     public Memento getMemento() {
         Selection selection = engine.getSelection();
         return new CutMemento(selection.getBeginIndex(), selection.getEndIndex());
+    }
+
+    @Override
+    public void setMemento(Memento memento) {
+        this.engine.getSelection().setBeginIndex(((CutMemento) memento).getBegin());
+        this.engine.getSelection().setEndIndex(((CutMemento) memento).getEnd());
     }
 }

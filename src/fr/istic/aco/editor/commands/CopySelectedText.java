@@ -31,4 +31,10 @@ public class CopySelectedText implements Command {
         return m;
     }
 
+    @Override
+    public void setMemento(Memento memento) {
+        this.engine.getSelection().setBeginIndex(((CopyMemento) memento).getBeginIndex());
+        this.engine.getSelection().setEndIndex(((CopyMemento) memento).getEndIndex());
+    }
+
 }
