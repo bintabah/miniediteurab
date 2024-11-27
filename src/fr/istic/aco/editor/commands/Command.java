@@ -6,4 +6,5 @@ public interface Command {
     
     void execute();
     Memento getMemento();
+    void setMemento(Memento memento);
 }

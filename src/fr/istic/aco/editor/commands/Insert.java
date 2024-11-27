@@ -22,17 +22,25 @@ public class Insert implements Command {
 
     @Override
     public void execute() {
+        if (recorder.isRecording()) {
+            recorder.save(this);
+        }else if (recorder.isReplaying()) {
+            System.out.println("Replaying Insert Command");
+        }
         this.engine.insert(this.userInterface.getText());
         System.out.println("BufferContents = " + this.engine.getBufferContents() + "\n");
 
-        if (recorder.isRecording()) {
-            recorder.save(this);
-        }
     }
 
     @Override
     public Memento getMemento() {
         this.m = new InsertMemento(this.userInterface.getText());
         return m;
+    }
+
+    @Override
+    public void setMemento(Memento memento) {
+        this.m = memento;
+        this.userInterface.setText(((InsertMemento) memento).getText());
     }
 }

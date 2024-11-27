@@ -37,4 +37,6 @@ public interface Recorder {
     * @return true if the recorder is recording, false otherwise.
     */
    public boolean isRecording();
+
+   public boolean isReplaying();
 }
