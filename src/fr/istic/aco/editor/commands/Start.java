@@ -1,0 +1,35 @@
+package fr.istic.aco.editor.commands;
+
+import fr.istic.aco.editor.Recorder;
+import fr.istic.aco.editor.mementos.Memento;
+
+public class Start implements Command {
+    private Recorder recorder;
+    private Memento m;
+
+    public Start(Recorder recorder) {
+        this.recorder = recorder;
+    }
+
+    @Override
+    public void execute() {
+        if (this.recorder.isRecording()) {
+            System.out.println(".... Already recording! ....." + "\n");
+        } else if (this.recorder.isReplaying()) {
+            System.out.println(".... Cannot start recording while replaying! ....." + "\n");
+        } else {
+            this.recorder.start();
+        }
+        System.out.println("Recording started ....." + "\n");
+    }
+
+    @Override
+    public Memento getMemento() {
+        return m;
+    }
+
+    @Override
+    public void setMemento(Memento memento) {
+        this.m = memento;
+    }
+}
