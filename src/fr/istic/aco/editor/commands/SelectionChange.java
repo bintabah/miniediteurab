@@ -11,12 +11,25 @@ public class SelectionChange implements Command {
     private UserInterface userInterface;
     private Recorder recorder;
 
+    /**
+     * Constructor for the selection change command.
+     * 
+     * @param engine        The engine that manages the selection.
+     * @param userInterface The user interface that provides the selection indices.
+     * @param recorder      The recorder to save the command for undo/redo
+     *                      functionality.
+     */
     public SelectionChange(Engine engine, UserInterface userInterface, Recorder recorder) {
         this.engine = engine;
         this.userInterface = userInterface;
         this.recorder = recorder;
     }
 
+    /**
+     * Executes the selection change command by updating the selection indices
+     * in the engine based on user input.
+     * If recording is enabled, it saves the command.
+     */
     public void execute() {
         engine.getSelection().setBeginIndex(userInterface.getBegin());
         engine.getSelection().setEndIndex(userInterface.getEnd());
@@ -27,12 +40,20 @@ public class SelectionChange implements Command {
         }
     }
 
-    @Override
+    /**
+     * Creates a memento to store the state of the selection.
+     * 
+     * @return A {@link Memento} representing the selection indices.
+     */
     public Memento getMemento() {
         return new SelectionChangeMemento(engine.getSelection().getBeginIndex(), engine.getSelection().getEndIndex());
     }
 
-    @Override
+    /**
+     * Restores the selection state from the given memento.
+     * 
+     * @param memento The memento containing the state of the selection.
+     */
     public void setMemento(Memento memento) {
         SelectionChangeMemento selectionChangeMemento = (SelectionChangeMemento) memento;
         engine.getSelection().setBeginIndex(selectionChangeMemento.getBeginIndex());

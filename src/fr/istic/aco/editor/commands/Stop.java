@@ -5,15 +5,25 @@ import fr.istic.aco.editor.mementos.Memento;
 
 public class Stop implements Command {
     private Recorder recorder;
-    private Memento m;
 
+    /**
+     * Constructor for the stop recording command.
+     * 
+     * @param recorder The recorder responsible for managing the recording process.
+     */
     public Stop(Recorder recorder) {
         this.recorder = recorder;
     }
 
+    /**
+     * Executes the stop recording command.
+     * It checks whether recording is in progress and stops it,
+     * or prints an appropriate message if recording was not started or is in replay
+     * mode.
+     */
     @Override
     public void execute() {
-        if(!recorder.isRecording()) {
+        if (!recorder.isRecording()) {
             System.out.println("..... Recording not started." + "\n");
         } else if (recorder.isReplaying()) {
             System.out.println("..... Cannot stop recording while replaying." + "\n");
@@ -21,15 +31,5 @@ public class Stop implements Command {
             recorder.stop();
         }
         System.out.println("..... Recording finished." + "\n");
-    }
-
-    @Override
-    public Memento getMemento() {
-        return m;
-    }
-
-    @Override
-    public void setMemento(Memento memento) {
-        this.m = memento;
     }
 }

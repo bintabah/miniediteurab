@@ -7,10 +7,21 @@ public class Start implements Command {
     private Recorder recorder;
     private Memento m;
 
+    /**
+     * Constructor for the start recording command.
+     * 
+     * @param recorder The recorder responsible for managing the recording process.
+     */
     public Start(Recorder recorder) {
         this.recorder = recorder;
     }
 
+    /**
+     * Executes the start recording command.
+     * It checks whether recording is already in progress or if replaying is
+     * happening,
+     * and starts the recording if none of these conditions are true.
+     */
     @Override
     public void execute() {
         if (this.recorder.isRecording()) {
@@ -21,15 +32,5 @@ public class Start implements Command {
             this.recorder.start();
         }
         System.out.println("Recording started ....." + "\n");
-    }
-
-    @Override
-    public Memento getMemento() {
-        return m;
-    }
-
-    @Override
-    public void setMemento(Memento memento) {
-        this.m = memento;
     }
 }
