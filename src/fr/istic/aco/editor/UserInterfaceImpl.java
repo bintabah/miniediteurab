@@ -1,10 +1,10 @@
 package fr.istic.aco.editor;
 
-import java.io.IOException;
-import java.io.InputStream;
-import java.util.HashMap;
 import java.util.Map;
 import java.util.Scanner;
+import java.util.HashMap;
+import java.io.IOException;
+import java.io.InputStream;
 
 import fr.istic.aco.editor.commands.Command;
 
@@ -66,7 +66,7 @@ public class UserInterfaceImpl implements UserInterface {
         this.end = end;
     }
 
-    /*
+    /**
      * To retrieve the text
      */
     @Override
@@ -82,25 +82,25 @@ public class UserInterfaceImpl implements UserInterface {
         this.text = text;
     }
 
-    /*
+    /**
      * To launch a command based on its id
      */
     public void playCommand(String id) {
         commands.get(id).execute();
     }
 
-    /*
+    /**
      * To set the input stream
      */
     @Override
     public void setReadStream(InputStream inputStream) {
-        if(inputStream == null) {
+        if (inputStream == null) {
             throw new IllegalArgumentException("null inputStream");
         }
         this.scanner = new Scanner(inputStream);
     }
 
-    /*
+    /**
      * To run the invoker loop
      */
     @Override
@@ -153,7 +153,7 @@ public class UserInterfaceImpl implements UserInterface {
         }
     }
 
-    /*
+    /**
      * To stop the invoker loop
      */
     @Override
@@ -161,11 +161,11 @@ public class UserInterfaceImpl implements UserInterface {
         stopLoop = true;
     }
 
-    /*
+    /**
      * Reads the user input
      */
     private String readUserInput() throws IOException {
-        if(scanner == null) {
+        if (scanner == null) {
             throw new IllegalArgumentException("null scanner");
         }
         return scanner.nextLine();

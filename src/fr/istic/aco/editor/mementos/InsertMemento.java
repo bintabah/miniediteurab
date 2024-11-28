@@ -7,6 +7,9 @@ public class InsertMemento implements Memento {
         this.text = text;
     }
 
+    /*
+     * Get the text that was inserted.
+     */
     public String getText() {
         return text;
     }

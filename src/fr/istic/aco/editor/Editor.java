@@ -1,14 +1,14 @@
 package fr.istic.aco.editor;
 
-import fr.istic.aco.editor.commands.CopySelectedText;
-import fr.istic.aco.editor.commands.CutSelectedText;
+import fr.istic.aco.editor.commands.Stop;
+import fr.istic.aco.editor.commands.Start;
+import fr.istic.aco.editor.commands.Replay;
 import fr.istic.aco.editor.commands.Delete;
 import fr.istic.aco.editor.commands.Insert;
 import fr.istic.aco.editor.commands.PasteClipboard;
+import fr.istic.aco.editor.commands.CutSelectedText;
 import fr.istic.aco.editor.commands.SelectionChange;
-import fr.istic.aco.editor.commands.Start;
-import fr.istic.aco.editor.commands.Stop;
-import fr.istic.aco.editor.commands.Replay;
+import fr.istic.aco.editor.commands.CopySelectedText;
 
 public class Editor {
     private UserInterface userInterface;
@@ -38,7 +38,7 @@ public class Editor {
         userInterface.addCommand("copy", new CopySelectedText(engine, recorder));
         userInterface.addCommand("cut", new CutSelectedText(engine, recorder));
         userInterface.addCommand("delete", new Delete(engine, recorder));
-        userInterface.addCommand("insert", new Insert(engine, userInterface,recorder));
+        userInterface.addCommand("insert", new Insert(engine, userInterface, recorder));
         userInterface.addCommand("paste", new PasteClipboard(engine, recorder));
         userInterface.addCommand("select", new SelectionChange(engine, userInterface, recorder));
         userInterface.addCommand("start", new Start(recorder));
