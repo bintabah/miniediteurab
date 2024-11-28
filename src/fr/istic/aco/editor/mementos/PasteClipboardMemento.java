@@ -9,11 +9,17 @@ public class PasteClipboardMemento implements Memento {
         this.end = end;
     }
 
+    /*
+     * Get the beginIndex of the text where it was pasted.
+     */
     public int getBeginIndex() {
         return begin;
     }
+
+    /*
+     * Get the endIndex of the text where it was pasted.
+     */
     public int getEndIndex() {
         return end;
     }
-    
 }

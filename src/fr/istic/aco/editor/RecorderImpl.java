@@ -1,8 +1,7 @@
 package fr.istic.aco.editor;
 
-import java.util.ArrayList;
 import java.util.List;
-import java.util.Map;
+import java.util.ArrayList;
 
 import fr.istic.aco.editor.commands.Command;
 import fr.istic.aco.editor.mementos.Memento;
@@ -15,9 +14,6 @@ public class RecorderImpl implements Recorder {
    private boolean replaying;
    private List<Pair<Command, Memento>> commands;
 
-   /**
-    * Default constructor.
-    */
    public RecorderImpl() {
       this.recording = false;
       this.replaying = false;
@@ -33,6 +29,7 @@ public class RecorderImpl implements Recorder {
 
    /**
     * Checks if the recorder is currently recording commands.
+    * 
     * @return true if the recorder is recording, false otherwise.
     */
    public boolean isRecording() {
@@ -41,6 +38,7 @@ public class RecorderImpl implements Recorder {
 
    /**
     * Checks if the recorder is currently replaying commands.
+    * 
     * @return true if the recorder is replaying, false otherwise.
     */
    public boolean isReplaying() {
@@ -75,6 +73,9 @@ public class RecorderImpl implements Recorder {
       commands.add(new Pair<>(c, c.getMemento()));
    }
 
+   /*
+    * Returns the list of commands that have been recorded.
+    */
    public List<Pair<Command, Memento>> getCommands() {
       return commands;
    }
