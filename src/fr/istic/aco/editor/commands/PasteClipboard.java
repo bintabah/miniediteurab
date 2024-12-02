@@ -58,7 +58,7 @@ public class PasteClipboard implements Command {
      * @param memento The memento containing the state of the selection.
      */
     public void setMemento(Memento memento) {
-        this.engine.getSelection().setBeginIndex(((PasteClipboardMemento) memento).getBeginIndex());
-        this.engine.getSelection().setEndIndex(((PasteClipboardMemento) memento).getEndIndex());
+        this.engine.getSelection().setBeginIndex(engine.getSelection().getBeginIndex());
+        this.engine.getSelection().setEndIndex(engine.getSelection().getEndIndex());
     }
 }
