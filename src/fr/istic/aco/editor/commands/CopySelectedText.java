@@ -55,8 +55,7 @@ public class CopySelectedText implements Command {
      * @param memento The memento containing the saved selection state.
      */
     public void setMemento(Memento memento) {
-        this.engine.getSelection().setBeginIndex(((CopyMemento) memento).getBeginIndex());
-        this.engine.getSelection().setEndIndex(((CopyMemento) memento).getEndIndex());
+        engine.copySelectedText();
     }
 
 }

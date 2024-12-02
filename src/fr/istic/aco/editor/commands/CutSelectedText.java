@@ -60,7 +60,6 @@ public class CutSelectedText implements Command {
      * @param memento The memento containing the saved selection state.
      */
     public void setMemento(Memento memento) {
-        this.engine.getSelection().setBeginIndex(((CutMemento) memento).getBegin());
-        this.engine.getSelection().setEndIndex(((CutMemento) memento).getEnd());
+        engine.cutSelectedText();
     }
 }
