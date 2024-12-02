@@ -32,4 +32,13 @@ public class Stop implements Command {
         }
         System.out.println("..... Recording finished." + "\n");
     }
+
+    public void setMemento(Memento memento) {
+        //no memento to set
+    }
+
+    public Memento getMemento() {
+        //no memento to return
+        return null;
+    }
 }

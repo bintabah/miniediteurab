@@ -33,4 +33,13 @@ public class Start implements Command {
         }
         System.out.println("Recording started ....." + "\n");
     }
+
+    public void setMemento(Memento memento) {
+        //no memento to set
+    }
+
+    public Memento getMemento() {
+        //no memento to return
+        return null;
+    }
 }

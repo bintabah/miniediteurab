@@ -1,6 +1,7 @@
 package fr.istic.aco.editor.commands;
 
 import fr.istic.aco.editor.Recorder;
+import fr.istic.aco.editor.mementos.Memento;
 
 public class Replay implements Command {
     private Recorder recorder;
@@ -29,5 +30,14 @@ public class Replay implements Command {
             recorder.replay();
         }
         System.out.println(".... Commands replayed! ......" + "\n");
+    }
+
+    public void setMemento(Memento memento) {
+        //no memento to set
+    }
+
+    public Memento getMemento() {
+        //no memento to return
+        return null;
     }
 }
