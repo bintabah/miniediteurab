@@ -55,8 +55,7 @@ public class SelectionChange implements Command {
      * @param memento The memento containing the state of the selection.
      */
     public void setMemento(Memento memento) {
-        SelectionChangeMemento selectionChangeMemento = (SelectionChangeMemento) memento;
-        engine.getSelection().setBeginIndex(selectionChangeMemento.getBeginIndex());
-        engine.getSelection().setEndIndex(selectionChangeMemento.getEndIndex());
+        engine.getSelection().setBeginIndex(((SelectionChangeMemento) memento).getBeginIndex());   
+        engine.getSelection().setEndIndex(((SelectionChangeMemento) memento).getEndIndex());  
     }
 }
