@@ -44,6 +44,8 @@ public class Editor {
         userInterface.addCommand("start", new Start(recorder));
         userInterface.addCommand("stop", new Stop(recorder));
         userInterface.addCommand("replay", new Replay(recorder));
+        //userInterface.addCommand("undo", new Undo(engine));
+        //userInterface.addCommand("redo", new Redo(engine));
     }
 
     /**
