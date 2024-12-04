@@ -55,7 +55,12 @@ public class SelectionChange implements Command {
      * @param memento The memento containing the state of the selection.
      */
     public void setMemento(Memento memento) {
-        engine.getSelection().setBeginIndex(((SelectionChangeMemento) memento).getBeginIndex());   
-        engine.getSelection().setEndIndex(((SelectionChangeMemento) memento).getEndIndex());  
+        if ((engine.getSelection().getBufferBeginIndex() < ((SelectionChangeMemento) memento).getBeginIndex()) 
+        && (engine.getSelection().getBufferEndIndex() < ((SelectionChangeMemento) memento).getEndIndex())){
+            System.out.println("Cette selection est illégale" + "\n");
+        } else {
+            engine.getSelection().setBeginIndex(((SelectionChangeMemento) memento).getBeginIndex());
+            engine.getSelection().setEndIndex(((SelectionChangeMemento) memento).getEndIndex());
+        }
     }
 }
