@@ -13,6 +13,6 @@ public class CutSelectedText implements Command {
     public void execute() {
         engine.cutSelectedText();
         System.out.println("Selection cutted!");
-        System.out.println("BufferContents = " + this.engine.getBufferContents() + "\n");
+        System.out.println("BufferContents:" + "\"" + this.engine.getBufferContents() + "\"");
     }
 }

@@ -15,6 +15,7 @@ public class Insert implements Command {
     @Override
     public void execute() {
         this.engine.insert(this.userInterface.getText());
-        System.out.println("BufferContents = " + this.engine.getBufferContents() + "\n");
+        System.out.println("BufferContents:" + "\"" + this.engine.getBufferContents() + "\"");
+        System.out.println("beginIndex:" + engine.getSelection().getBeginIndex() + ", endIndex:" + engine.getSelection().getEndIndex() + " \n");
     }
 }
