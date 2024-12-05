@@ -50,6 +50,8 @@ class EngineTest {
         engine.copySelectedText();
         assertEquals("", engine.getClipboardContents());
         engine.insert("abcdef");
+        engine.insert("abcdef");
+        assertEquals("abcdefabcdef", engine.getBufferContents());
         selection.setBeginIndex(0);
         selection.setEndIndex(5);
         engine.copySelectedText();

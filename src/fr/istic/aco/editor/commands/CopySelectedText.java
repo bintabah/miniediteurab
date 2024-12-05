@@ -31,6 +31,7 @@ public class CopySelectedText implements Command {
     public void execute() {
         this.engine.copySelectedText();
         System.out.println("Selection copied!" + "\n");
+        System.out.println("beginIndex:" + engine.getSelection().getBeginIndex() + ", endIndex:" + engine.getSelection().getEndIndex() + ", clipBoard:\"" + engine.getClipboardContents() + "\" \n");
 
         if (recorder.isRecording()) {
             recorder.save(this);
@@ -48,7 +49,7 @@ public class CopySelectedText implements Command {
         this.m = new CopyMemento(this.engine.getSelection().getBeginIndex(), this.engine.getSelection().getEndIndex());
         return m;
     }
-
+ 
     /**
      * Restores the state of the selection from a memento.
      * 
@@ -57,5 +58,4 @@ public class CopySelectedText implements Command {
     public void setMemento(Memento memento) {
         engine.copySelectedText();
     }
-
 }

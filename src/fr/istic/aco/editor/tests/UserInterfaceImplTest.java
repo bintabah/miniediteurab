@@ -1,7 +1,6 @@
 package fr.istic.aco.editor.tests;
 
 import org.junit.jupiter.api.Test;
-
 import fr.istic.aco.editor.Engine;
 import fr.istic.aco.editor.EngineImpl;
 import fr.istic.aco.editor.Recorder;
@@ -15,7 +14,6 @@ import fr.istic.aco.editor.commands.Delete;
 import fr.istic.aco.editor.commands.Insert;
 import fr.istic.aco.editor.commands.PasteClipboard;
 import fr.istic.aco.editor.commands.SelectionChange;
-
 import static org.junit.jupiter.api.Assertions.*;
 import org.junit.jupiter.api.BeforeEach;
 
@@ -23,7 +21,6 @@ public class UserInterfaceImplTest {
     private UserInterface userInterface;
     private Engine engine;
     private Recorder recorder;
-
     private Command copyCommand;
     private Command insertCommand;
     private Command selectionChange;
@@ -37,7 +34,7 @@ public class UserInterfaceImplTest {
         engine = new EngineImpl();
         recorder = new RecorderImpl();
         copyCommand = new CopySelectedText(engine, recorder);
-        deleteCommand = new Delete(engine,recorder);
+        deleteCommand = new Delete(engine, recorder);
         insertCommand = new Insert(engine, userInterface, recorder);
         selectionChange = new SelectionChange(engine, userInterface, recorder);
         cutCommand = new CutSelectedText(engine, recorder);
@@ -55,9 +52,7 @@ public class UserInterfaceImplTest {
     public void insertText() {
         userInterface.setText("salut");
         userInterface.playCommand("insert");
-
         assertEquals(5, engine.getSelection().getBufferEndIndex());
-
         assertEquals("salut", engine.getBufferContents());
         assertEquals(5, engine.getSelection().getEndIndex());
         assertEquals(5, engine.getSelection().getBeginIndex());
@@ -69,9 +64,7 @@ public class UserInterfaceImplTest {
         userInterface.playCommand("insert");
         assertEquals("s bisous lut", engine.getBufferContents());
         assertEquals(9, engine.getSelection().getEndIndex());
-
         assertEquals(12, engine.getSelection().getBufferEndIndex());
-
         userInterface.setBegin(12);
         userInterface.setEnd(12);
         userInterface.playCommand("select");
@@ -121,7 +114,7 @@ public class UserInterfaceImplTest {
     }
 
     @Test
-    public void pasteText(){
+    public void pasteText() {
         userInterface.setText("hello");
         userInterface.playCommand("insert");
         userInterface.setBegin(1);
@@ -141,9 +134,7 @@ public class UserInterfaceImplTest {
         userInterface.setEnd(6);
         userInterface.playCommand("select");
         userInterface.playCommand("cut");
-
         assertEquals("e", engine.getClipboardContents());
-
         userInterface.setBegin(0);
         userInterface.setEnd(0);
         userInterface.playCommand("select");

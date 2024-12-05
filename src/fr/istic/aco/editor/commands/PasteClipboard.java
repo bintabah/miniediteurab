@@ -31,7 +31,8 @@ public class PasteClipboard implements Command {
     public void execute() {
         engine.pasteClipboard();
         System.out.println("Clipboard pasted!");
-        System.out.println("BufferContents = " + this.engine.getBufferContents() + "\n");
+        System.out.println("BufferContents:" + "\"" + this.engine.getBufferContents() + "\"");
+        System.out.println("beginIndex:" + engine.getSelection().getBeginIndex() + ", endIndex:" + engine.getSelection().getEndIndex() + ", bufferEndIndex:" + engine.getSelection().getBufferEndIndex() + " \n");
 
         if (recorder.isRecording()) {
             recorder.save(this);

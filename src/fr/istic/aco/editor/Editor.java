@@ -3,13 +3,12 @@ package fr.istic.aco.editor;
 import fr.istic.aco.editor.commands.Stop;
 import fr.istic.aco.editor.commands.Start;
 import fr.istic.aco.editor.commands.Replay;
+import fr.istic.aco.editor.commands.CopySelectedText;
+import fr.istic.aco.editor.commands.CutSelectedText;
 import fr.istic.aco.editor.commands.Delete;
 import fr.istic.aco.editor.commands.Insert;
 import fr.istic.aco.editor.commands.PasteClipboard;
-import fr.istic.aco.editor.commands.CutSelectedText;
 import fr.istic.aco.editor.commands.SelectionChange;
-import fr.istic.aco.editor.commands.CopySelectedText;
-
 public class Editor {
     private UserInterface userInterface;
     private Engine engine;
@@ -19,7 +18,7 @@ public class Editor {
      * Runs the editor
      */
     private void run() {
-        System.out.println("\n" + ".......... Mini-Editeur AB .........." + "\n");
+        System.out.println("\n" + ".......... Mini-Editeur AB - v1.0 .........." + "\n");
         userInterface = new UserInterfaceImpl();
         engine = new EngineImpl();
         recorder = new RecorderImpl();

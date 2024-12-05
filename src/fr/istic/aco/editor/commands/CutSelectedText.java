@@ -31,7 +31,8 @@ public class CutSelectedText implements Command {
     public void execute() {
         engine.cutSelectedText();
         System.out.println("Selection cutted!");
-        System.out.println("BufferContents = " + this.engine.getBufferContents() + "\n");
+        System.out.println("BufferContents:" + "\"" + this.engine.getBufferContents() + "\"");
+        System.out.println("beginIndex:" + engine.getSelection().getBeginIndex() + ", endIndex:" + engine.getSelection().getEndIndex() + ", clipBoard:\"" + engine.getClipboardContents() + "\" \n");
 
         if (recorder.isRecording()) {
             recorder.save(this);
