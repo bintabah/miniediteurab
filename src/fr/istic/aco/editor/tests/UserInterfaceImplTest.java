@@ -57,16 +57,19 @@ public class UserInterfaceImplTest {
         assertEquals("salut", engine.getBufferContents());
         assertEquals(5, engine.getSelection().getEndIndex());
         assertEquals(5, engine.getSelection().getBeginIndex());
+        userInterface.setText("bisous");
+        userInterface.playCommand("insert");
+        assertEquals("salutbisous", engine.getBufferContents());
         userInterface.setBegin(1);
         userInterface.setEnd(2);
         userInterface.playCommand("select");
         assertEquals(1, engine.getSelection().getBeginIndex());
         userInterface.setText(" bisous ");
         userInterface.playCommand("insert");
-        assertEquals("s bisous lut", engine.getBufferContents());
+        assertEquals("s bisous lutbisous", engine.getBufferContents());
         assertEquals(9, engine.getSelection().getEndIndex());
 
-        assertEquals(12, engine.getSelection().getBufferEndIndex());
+        assertEquals(18, engine.getSelection().getBufferEndIndex());
 
         userInterface.setBegin(12);
         userInterface.setEnd(12);
