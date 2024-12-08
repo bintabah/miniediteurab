@@ -98,4 +98,11 @@ public class EngineImpl implements Engine {
         int end = this.getSelection().getEndIndex();
         this.getSelection().setEndIndex(this.getSelection().getEndIndex() - (end - start));
     }
+    @Override
+    public void reset(){
+        this.buffer.setLength(0);
+        this.clipBoard = "";
+        this.selection.setBeginIndex(0);
+        this.selection.setEndIndex(0);
+    }
 }
