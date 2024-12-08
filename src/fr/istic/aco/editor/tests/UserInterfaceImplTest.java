@@ -5,6 +5,8 @@ import fr.istic.aco.editor.Engine;
 import fr.istic.aco.editor.EngineImpl;
 import fr.istic.aco.editor.Recorder;
 import fr.istic.aco.editor.RecorderImpl;
+import fr.istic.aco.editor.UndoManager;
+import fr.istic.aco.editor.UndoManagerImpl;
 import fr.istic.aco.editor.UserInterface;
 import fr.istic.aco.editor.UserInterfaceImpl;
 import fr.istic.aco.editor.commands.Command;
@@ -14,11 +16,16 @@ import fr.istic.aco.editor.commands.Delete;
 import fr.istic.aco.editor.commands.Insert;
 import fr.istic.aco.editor.commands.PasteClipboard;
 import fr.istic.aco.editor.commands.SelectionChange;
+import fr.istic.aco.editor.commands.Start;
+import fr.istic.aco.editor.commands.Undo;
+
 import static org.junit.jupiter.api.Assertions.*;
+
 import org.junit.jupiter.api.BeforeEach;
 
 public class UserInterfaceImplTest {
     private UserInterface userInterface;
+    private UndoManager manager;
     private Engine engine;
     private Recorder recorder;
     private Command copyCommand;
@@ -27,18 +34,24 @@ public class UserInterfaceImplTest {
     private Command cutCommand;
     private Command pasteCommand;
     private Command deleteCommand;
+    private Command startCommand;
+    private Command stopCommand;
+    private Command undoCommand;
+    private Command redoCommand;
 
     @BeforeEach
     void setUp() {
         userInterface = new UserInterfaceImpl();
         engine = new EngineImpl();
         recorder = new RecorderImpl();
-        copyCommand = new CopySelectedText(engine, recorder);
-        deleteCommand = new Delete(engine, recorder);
-        insertCommand = new Insert(engine, userInterface, recorder);
-        selectionChange = new SelectionChange(engine, userInterface, recorder);
-        cutCommand = new CutSelectedText(engine, recorder);
-        pasteCommand = new PasteClipboard(engine, recorder);
+        manager = new UndoManagerImpl(engine);
+        copyCommand = new CopySelectedText(engine, recorder, manager);
+        deleteCommand = new Delete(engine, recorder, manager);
+        insertCommand = new Insert(engine, userInterface, recorder, manager);
+        selectionChange = new SelectionChange(engine, userInterface, recorder, manager);
+        cutCommand = new CutSelectedText(engine, recorder, manager);
+        pasteCommand = new PasteClipboard(engine, recorder, manager);
+        startCommand = new Start(recorder);
 
         userInterface.addCommand("copy", copyCommand);
         userInterface.addCommand("insert", insertCommand);
@@ -46,6 +59,10 @@ public class UserInterfaceImplTest {
         userInterface.addCommand("delete", deleteCommand);
         userInterface.addCommand("cut", cutCommand);
         userInterface.addCommand("paste", pasteCommand);
+        userInterface.addCommand("start", startCommand);
+        userInterface.addCommand("stop", stopCommand);
+        userInterface.addCommand("undo", undoCommand);
+        userInterface.addCommand("redo", redoCommand);
     }
 
     @Test

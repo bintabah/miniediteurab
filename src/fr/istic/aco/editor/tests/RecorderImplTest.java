@@ -7,6 +7,8 @@ import static org.junit.jupiter.api.Assertions.*;
 import fr.istic.aco.editor.Engine;
 import fr.istic.aco.editor.EngineImpl;
 import fr.istic.aco.editor.RecorderImpl;
+import fr.istic.aco.editor.UndoManager;
+import fr.istic.aco.editor.UndoManagerImpl;
 import fr.istic.aco.editor.UserInterface;
 import fr.istic.aco.editor.commands.Insert;
 import fr.istic.aco.editor.commands.Command;
@@ -19,6 +21,7 @@ public class RecorderImplTest {
     private RecorderImpl recorder;
     private Engine engine;
     private UserInterface userInterface;
+    private UndoManager manager;
     private Command insert;
     private Command cutCommand;
     private Command copyCommand;
@@ -30,11 +33,12 @@ public class RecorderImplTest {
         this.recorder = new RecorderImpl();
         this.engine = new EngineImpl();
         this.userInterface = new UserInterfaceImpl();
-        this.insert = new Insert(engine, userInterface, recorder);
-        this.cutCommand = new CutSelectedText(engine, recorder);
-        this.copyCommand = new CopySelectedText(engine, recorder);
-        this.selectionChange = new SelectionChange(engine, userInterface, recorder);
-        this.pasteCommand = new PasteClipboard(engine, recorder);
+        this.manager = new UndoManagerImpl(engine);
+        this.insert = new Insert(engine, userInterface, recorder, manager);
+        this.cutCommand = new CutSelectedText(engine, recorder, manager);
+        this.copyCommand = new CopySelectedText(engine, recorder, manager);
+        this.selectionChange = new SelectionChange(engine, userInterface, recorder, manager);
+        this.pasteCommand = new PasteClipboard(engine, recorder, manager);
 
         userInterface.addCommand("insert", insert);
         userInterface.addCommand("cut", cutCommand);
