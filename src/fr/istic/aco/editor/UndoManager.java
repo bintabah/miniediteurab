@@ -1,7 +1,5 @@
 package fr.istic.aco.editor;
 
-import java.util.List;
-
 import fr.istic.aco.editor.commands.Command;
 import fr.istic.aco.editor.mementos.Memento;
 
