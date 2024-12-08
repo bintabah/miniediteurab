@@ -1,7 +1,9 @@
 package fr.istic.aco.editor.commands;
 
 import fr.istic.aco.editor.Engine;
+import fr.istic.aco.editor.Pair;
 import fr.istic.aco.editor.Recorder;
+import fr.istic.aco.editor.UndoManager;
 import fr.istic.aco.editor.UserInterface;
 import fr.istic.aco.editor.mementos.InsertMemento;
 import fr.istic.aco.editor.mementos.Memento;
@@ -10,6 +12,7 @@ public class Insert implements Command {
     private Engine engine;
     private UserInterface userInterface;
     private Recorder recorder;
+    private UndoManager manager;
     private Memento m;
 
     /**
@@ -20,10 +23,11 @@ public class Insert implements Command {
      * @param recorder      The recorder to save the command for undo/redo
      *                      functionality.
      */
-    public Insert(Engine engine, UserInterface userInterface, Recorder recorder) {
+    public Insert(Engine engine, UserInterface userInterface, Recorder recorder, UndoManager manager) {
         this.engine = engine;
         this.userInterface = userInterface;
         this.recorder = recorder;
+        this.manager = manager;
     }
 
     /**
@@ -39,7 +43,9 @@ public class Insert implements Command {
         } else if (recorder.isReplaying()) {
             System.out.println("Replaying Insert Command");
         }
+
         this.engine.insert(this.userInterface.getText());
+        manager.store(new Pair<>(this, this.getMemento()));
         System.out.println("BufferContents:" + "\"" + this.engine.getBufferContents() + "\"");
         System.out.println("beginIndex:" + engine.getSelection().getBeginIndex() + ", endIndex:" + engine.getSelection().getEndIndex() + ", bufferEndIndex:" + engine.getSelection().getBufferEndIndex() + " \n");
     }

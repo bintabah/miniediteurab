@@ -1,7 +1,9 @@
 package fr.istic.aco.editor.commands;
 
 import fr.istic.aco.editor.Engine;
+import fr.istic.aco.editor.Pair;
 import fr.istic.aco.editor.Recorder;
+import fr.istic.aco.editor.UndoManager;
 import fr.istic.aco.editor.UserInterface;
 import fr.istic.aco.editor.mementos.Memento;
 import fr.istic.aco.editor.mementos.SelectionChangeMemento;
@@ -10,6 +12,7 @@ public class SelectionChange implements Command {
     private Engine engine;
     private UserInterface userInterface;
     private Recorder recorder;
+    private UndoManager manager;
 
     /**
      * Constructor for the selection change command.
@@ -19,10 +22,11 @@ public class SelectionChange implements Command {
      * @param recorder      The recorder to save the command for undo/redo
      *                      functionality.
      */
-    public SelectionChange(Engine engine, UserInterface userInterface, Recorder recorder) {
+    public SelectionChange(Engine engine, UserInterface userInterface, Recorder recorder, UndoManager manager) {
         this.engine = engine;
         this.userInterface = userInterface;
         this.recorder = recorder;
+        this.manager = manager;
     }
 
     /**
@@ -34,6 +38,8 @@ public class SelectionChange implements Command {
         engine.getSelection().setBeginIndex(userInterface.getBegin());
         engine.getSelection().setEndIndex(userInterface.getEnd());
         System.out.println("Selection done!");
+
+        manager.store(new Pair<>(this, this.getMemento()));
         int beginIndex = engine.getSelection().getBeginIndex();
         int endIndex = engine.getSelection().getEndIndex();
         System.out.println("beginIndex:" + beginIndex + ", endIndex:" + endIndex + ", bufferEndIndex:" + engine.getSelection().getBufferEndIndex() + ", content:" + "\"" + engine.getBufferContents().substring(beginIndex, endIndex) + "\"" + " \n");

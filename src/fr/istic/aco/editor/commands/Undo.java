@@ -21,7 +21,8 @@ public class Undo implements Command {
      */
     @Override
     public void execute() {
-        //TO-DO
+        this.manager.undo();
+        System.out.println("Last command canceled ....." + "\n");
     }
 
     public void setMemento(Memento memento) {

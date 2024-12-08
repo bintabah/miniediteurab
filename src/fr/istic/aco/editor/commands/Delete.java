@@ -1,13 +1,16 @@
 package fr.istic.aco.editor.commands;
 
 import fr.istic.aco.editor.Engine;
+import fr.istic.aco.editor.Pair;
 import fr.istic.aco.editor.Recorder;
+import fr.istic.aco.editor.UndoManager;
 import fr.istic.aco.editor.mementos.DeleteMemento;
 import fr.istic.aco.editor.mementos.Memento;
 
 public class Delete implements Command {
     private Engine engine;
     private Recorder recorder;
+    private UndoManager manager;
 
     /**
      * Constructor for the delete command.
@@ -15,9 +18,10 @@ public class Delete implements Command {
      * @param engine   The editor where the deletion should take place.
      * @param recorder The recorder that keeps track of the actions.
      */
-    public Delete(Engine engine, Recorder recorder) {
+    public Delete(Engine engine, Recorder recorder, UndoManager manager) {
         this.engine = engine;
         this.recorder = recorder;
+        this.manager = manager;
     }
 
     /**
@@ -31,6 +35,7 @@ public class Delete implements Command {
         System.out.println("BufferContents:" + "\"" + this.engine.getBufferContents() + "\"");
         System.out.println("beginIndex:" + engine.getSelection().getBeginIndex() + ", endIndex:" + engine.getSelection().getEndIndex() + ", bufferEndIndex:" + engine.getSelection().getBufferEndIndex() + " \n");
 
+        manager.store(new Pair<>(this, this.getMemento()));
         if (recorder.isRecording()) {
             recorder.save(this);
         }

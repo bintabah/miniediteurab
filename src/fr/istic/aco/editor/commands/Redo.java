@@ -21,7 +21,8 @@ public class Redo implements Command {
      */
     @Override
     public void execute() {
-        //TO-DO
+        this.manager.redo();
+        System.out.println("Last command cancelled redone ....." + "\n");
     }
 
     public void setMemento(Memento memento) {

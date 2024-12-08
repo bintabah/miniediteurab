@@ -1,14 +1,17 @@
 package fr.istic.aco.editor.commands;
 
 import fr.istic.aco.editor.Engine;
+import fr.istic.aco.editor.Pair;
 import fr.istic.aco.editor.Recorder;
+import fr.istic.aco.editor.UndoManager;
 import fr.istic.aco.editor.mementos.CopyMemento;
 import fr.istic.aco.editor.mementos.Memento;
 
 public class CopySelectedText implements Command {
     private Engine engine;
     private Recorder recorder;
-    Memento m;
+    private Memento m;
+    private UndoManager manager;
 
     /**
      * Constructs a new {@code CopySelectedText} command.
@@ -16,9 +19,10 @@ public class CopySelectedText implements Command {
      * @param engine
      * @param recorder
      */
-    public CopySelectedText(Engine engine, Recorder recorder) {
+    public CopySelectedText(Engine engine, Recorder recorder, UndoManager manager) {
         this.engine = engine;
         this.recorder = recorder;
+        this.manager = manager;
     }
 
     /**
@@ -33,6 +37,7 @@ public class CopySelectedText implements Command {
         System.out.println("Selection copied!" + "\n");
         System.out.println("beginIndex:" + engine.getSelection().getBeginIndex() + ", endIndex:" + engine.getSelection().getEndIndex() + ", clipBoard:\"" + engine.getClipboardContents() + "\" \n");
 
+        manager.store(new Pair<>(this, this.getMemento()));
         if (recorder.isRecording()) {
             recorder.save(this);
         }

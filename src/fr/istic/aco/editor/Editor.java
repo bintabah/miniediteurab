@@ -1,6 +1,7 @@
 package fr.istic.aco.editor;
 
 import fr.istic.aco.editor.commands.Stop;
+import fr.istic.aco.editor.commands.Undo;
 import fr.istic.aco.editor.commands.Start;
 import fr.istic.aco.editor.commands.Replay;
 import fr.istic.aco.editor.commands.CopySelectedText;
@@ -8,11 +9,13 @@ import fr.istic.aco.editor.commands.CutSelectedText;
 import fr.istic.aco.editor.commands.Delete;
 import fr.istic.aco.editor.commands.Insert;
 import fr.istic.aco.editor.commands.PasteClipboard;
+import fr.istic.aco.editor.commands.Redo;
 import fr.istic.aco.editor.commands.SelectionChange;
 public class Editor {
     private UserInterface userInterface;
     private Engine engine;
     private Recorder recorder;
+    private UndoManager manager;
 
     /**
      * Runs the editor
@@ -22,6 +25,7 @@ public class Editor {
         userInterface = new UserInterfaceImpl();
         engine = new EngineImpl();
         recorder = new RecorderImpl();
+        manager = new UndoManagerImpl(engine);
 
         userInterface.setReadStream(System.in);
         configureCommands();
@@ -34,17 +38,17 @@ public class Editor {
      * Define the commands
      */
     private void configureCommands() {
-        userInterface.addCommand("copy", new CopySelectedText(engine, recorder));
-        userInterface.addCommand("cut", new CutSelectedText(engine, recorder));
-        userInterface.addCommand("delete", new Delete(engine, recorder));
-        userInterface.addCommand("insert", new Insert(engine, userInterface, recorder));
-        userInterface.addCommand("paste", new PasteClipboard(engine, recorder));
-        userInterface.addCommand("select", new SelectionChange(engine, userInterface, recorder));
+        userInterface.addCommand("copy", new CopySelectedText(engine, recorder, manager));
+        userInterface.addCommand("cut", new CutSelectedText(engine, recorder, manager));
+        userInterface.addCommand("delete", new Delete(engine, recorder, manager));
+        userInterface.addCommand("insert", new Insert(engine, userInterface, recorder, manager));
+        userInterface.addCommand("paste", new PasteClipboard(engine, recorder, manager));
+        userInterface.addCommand("select", new SelectionChange(engine, userInterface, recorder, manager));
         userInterface.addCommand("start", new Start(recorder));
         userInterface.addCommand("stop", new Stop(recorder));
         userInterface.addCommand("replay", new Replay(recorder));
-        //userInterface.addCommand("undo", new Undo(engine));
-        //userInterface.addCommand("redo", new Redo(engine));
+        userInterface.addCommand("undo", new Undo(manager));
+        userInterface.addCommand("redo", new Redo(manager));
     }
 
     /**

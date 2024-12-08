@@ -1,14 +1,17 @@
 package fr.istic.aco.editor.commands;
 
 import fr.istic.aco.editor.Engine;
+import fr.istic.aco.editor.Pair;
 import fr.istic.aco.editor.Recorder;
 import fr.istic.aco.editor.Selection;
+import fr.istic.aco.editor.UndoManager;
 import fr.istic.aco.editor.mementos.CutMemento;
 import fr.istic.aco.editor.mementos.Memento;
 
 public class CutSelectedText implements Command {
     private Engine engine;
     private Recorder recorder;
+    private UndoManager manager;
 
     /**
      * Constructs a new {@code CutSelectedText} command.
@@ -16,9 +19,10 @@ public class CutSelectedText implements Command {
      * @param engine   The text editor engine responsible for cutting the selection.
      * @param recorder The recorder to track and replay commands.
      */
-    public CutSelectedText(Engine engine, Recorder recorder) {
+    public CutSelectedText(Engine engine, Recorder recorder, UndoManager manager) {
         this.engine = engine;
         this.recorder = recorder;
+        this.manager = manager;
     }
 
     /**
@@ -34,6 +38,7 @@ public class CutSelectedText implements Command {
         System.out.println("BufferContents:" + "\"" + this.engine.getBufferContents() + "\"");
         System.out.println("beginIndex:" + engine.getSelection().getBeginIndex() + ", endIndex:" + engine.getSelection().getEndIndex() + ", clipBoard:\"" + engine.getClipboardContents() + "\" \n");
 
+        manager.store(new Pair<>(this, this.getMemento()));
         if (recorder.isRecording()) {
             recorder.save(this);
         }
