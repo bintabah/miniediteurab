@@ -2,6 +2,8 @@ package fr.istic.aco.editor.tests;
 
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.BeforeEach;
+import org.junit.jupiter.api.DisplayName;
+
 import static org.junit.jupiter.api.Assertions.*;
 
 import fr.istic.aco.editor.Engine;
@@ -48,12 +50,14 @@ public class RecorderImplTest {
     }
 
     @Test
+    @DisplayName("Test that recorder starts recording commands")
     public void testStart() {
         recorder.start();
         assertTrue(recorder.isRecording());
     }
 
     @Test
+    @DisplayName("Test that recorder stops recording commands")
     public void testStop() {
         recorder.start();
         recorder.stop();
@@ -84,18 +88,54 @@ public class RecorderImplTest {
     // }
 
     @Test
+    @DisplayName("Test replay of recorded commands")
     public void testReplay() {
         userInterface.setText("salut");
         userInterface.playCommand("insert");
+        assertEquals("salut", engine.getBufferContents());
+
         recorder.start();
         engine.getSelection().setBeginIndex(1);
         engine.getSelection().setEndIndex(2);
         userInterface.playCommand("cut");
+        assertEquals("slut", engine.getBufferContents());
+        assertEquals("a", engine.getClipboardContents());
         recorder.stop();
+
         recorder.replay();
-        // userInterface.setText("barry");
-        // userInterface.playCommand("insert");
-        // recorder.replay();
-        // assertEquals("salutbarrysalut", engine.getBufferContents());
+        assertEquals("slut", engine.getBufferContents());
+        assertEquals("", engine.getClipboardContents());
+    }
+
+    @Test
+    @DisplayName("Test interleaved operations with recorder: insert, cut, copy, paste, and replay")
+    public void testInterleavedOperations() {
+        recorder.start();
+
+        userInterface.setText("hello");
+        userInterface.playCommand("insert");
+        assertEquals("hello", engine.getBufferContents());
+
+        engine.getSelection().setBeginIndex(1);
+        engine.getSelection().setEndIndex(4);
+        userInterface.playCommand("copy");
+        assertEquals("ell", engine.getClipboardContents());
+
+        userInterface.playCommand("cut");
+        assertEquals("ho", engine.getBufferContents());
+        assertEquals("ell", engine.getClipboardContents());
+
+        engine.getSelection().setBeginIndex(2);
+        engine.getSelection().setEndIndex(2);
+        userInterface.playCommand("paste");
+        assertEquals("hoell", engine.getBufferContents());
+
+        recorder.stop();
+
+        engine.getSelection().setBeginIndex(0);
+        engine.getSelection().setEndIndex(engine.getBufferContents().length());
+        engine.delete();
+        recorder.replay();
+        assertEquals("hoell", engine.getBufferContents());
     }
 }

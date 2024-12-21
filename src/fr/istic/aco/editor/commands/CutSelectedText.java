@@ -3,7 +3,6 @@ package fr.istic.aco.editor.commands;
 import fr.istic.aco.editor.Engine;
 import fr.istic.aco.editor.Pair;
 import fr.istic.aco.editor.Recorder;
-import fr.istic.aco.editor.Selection;
 import fr.istic.aco.editor.UndoManager;
 import fr.istic.aco.editor.mementos.CutMemento;
 import fr.istic.aco.editor.mementos.Memento;
@@ -53,8 +52,7 @@ public class CutSelectedText implements Command {
      * @return The memento encapsulating the selection state.
      */
     public Memento getMemento() {
-        Selection selection = engine.getSelection();
-        return new CutMemento(selection.getBeginIndex(), selection.getEndIndex());
+        return new CutMemento();
     }
 
     /**
@@ -66,6 +64,6 @@ public class CutSelectedText implements Command {
      * @param memento The memento containing the saved selection state.
      */
     public void setMemento(Memento memento) {
-        engine.cutSelectedText();
+       //
     }
 }
