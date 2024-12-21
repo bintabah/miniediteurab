@@ -30,7 +30,7 @@ public class Editor {
         userInterface.setReadStream(System.in);
         configureCommands();
 
-        System.out.println("BufferContents = " + "\n");
+        System.out.println("BufferContents = \"\"" + "\n");
         userInterface.runInvokerLoop();
     }
 

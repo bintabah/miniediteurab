@@ -10,7 +10,6 @@ import fr.istic.aco.editor.mementos.Memento;
 public class CopySelectedText implements Command {
     private Engine engine;
     private Recorder recorder;
-    private Memento m;
     private UndoManager manager;
 
     /**
@@ -44,23 +43,16 @@ public class CopySelectedText implements Command {
     }
 
     /**
-     * Creates a memento capturing the state of the current selection.
-     * 
-     * This memento can be used to restore the selection's state during replaying.
-     * 
-     * @return The memento encapsulating the selection state.
+     * Creates a memento capturing the state of the current copy command.
      */
     public Memento getMemento() {
-        this.m = new CopyMemento(this.engine.getSelection().getBeginIndex(), this.engine.getSelection().getEndIndex());
-        return m;
+        return new CopyMemento();
     }
  
     /**
-     * Restores the state of the selection from a memento.
-     * 
-     * @param memento The memento containing the saved selection state.
+     * Restores the state of the copy command from a memento.
      */
     public void setMemento(Memento memento) {
-        engine.copySelectedText();
+        //
     }
 }

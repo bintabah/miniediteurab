@@ -47,24 +47,20 @@ public class PasteClipboard implements Command {
     }
 
     /**
-     * Creates a memento to store the state of the selection before the paste
-     * operation.
-     * 
-     * @return A {@link Memento} representing the state of the selection.
+     * Creates a memento to store the state of the clipboard before the paste operation.
+     *
+     * @return A {@link Memento} representing the clipboard state.
      */
     public Memento getMemento() {
-        this.m = new PasteClipboardMemento(this.engine.getSelection().getBeginIndex(),
-                this.engine.getSelection().getEndIndex());
-        return m;
+        return new PasteClipboardMemento(this.engine.getClipboardContents());
     }
 
     /**
-     * Restores the state of the selection from the given memento.
+     * Restores the clipboard content from the given memento.
      * 
-     * @param memento The memento containing the state of the selection.
+     * @param memento The memento containing the clipboard state.
      */
     public void setMemento(Memento memento) {
-        this.engine.getSelection().setBeginIndex(engine.getSelection().getBeginIndex());
-        this.engine.getSelection().setEndIndex(engine.getSelection().getEndIndex());
+        //
     }
 }

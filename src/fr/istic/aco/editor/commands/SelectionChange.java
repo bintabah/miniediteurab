@@ -35,14 +35,15 @@ public class SelectionChange implements Command {
      * If recording is enabled, it saves the command.
      */
     public void execute() {
-        engine.getSelection().setBeginIndex(userInterface.getBegin());
-        engine.getSelection().setEndIndex(userInterface.getEnd());
+        int beginIndex = userInterface.getBegin();
+        int endIndex = userInterface.getEnd();
+
+        engine.getSelection().setBeginIndex(beginIndex);
+        engine.getSelection().setEndIndex(endIndex);
         System.out.println("Selection done!");
 
         manager.store(new Pair<>(this, this.getMemento()));
-        int beginIndex = engine.getSelection().getBeginIndex();
-        int endIndex = engine.getSelection().getEndIndex();
-        System.out.println("beginIndex:" + beginIndex + ", endIndex:" + endIndex + ", bufferEndIndex:" + engine.getSelection().getBufferEndIndex() + ", content:" + "\"" + engine.getBufferContents().substring(beginIndex, endIndex) + "\"" + " \n");
+        System.out.println("beginIndex:" + beginIndex + ", endIndex:" + endIndex + ", bufferEndIndex:" + engine.getSelection().getBufferEndIndex() + ", selection:" + "\"" + engine.getBufferContents().substring(beginIndex, endIndex) + "\"" + " \n");
 
         if (recorder.isRecording()) {
             recorder.save(this);
@@ -64,12 +65,15 @@ public class SelectionChange implements Command {
      * @param memento The memento containing the state of the selection.
      */
     public void setMemento(Memento memento) {
-        if ((engine.getSelection().getBufferBeginIndex() < ((SelectionChangeMemento) memento).getBeginIndex()) 
-        && (engine.getSelection().getBufferEndIndex() < ((SelectionChangeMemento) memento).getEndIndex())){
+        SelectionChangeMemento selectionMemento = (SelectionChangeMemento) memento;
+        int begin = selectionMemento.getBeginIndex();
+        int end = selectionMemento.getEndIndex();
+
+        if ((engine.getSelection().getBufferBeginIndex() < begin) && (engine.getSelection().getBufferEndIndex() < end)){
             System.out.println("Cette selection est illégale" + "\n");
         } else {
-            engine.getSelection().setBeginIndex(((SelectionChangeMemento) memento).getBeginIndex());
-            engine.getSelection().setEndIndex(((SelectionChangeMemento) memento).getEndIndex());
+            userInterface.setBegin(begin);
+            userInterface.setEnd(end);
         }
     }
 }

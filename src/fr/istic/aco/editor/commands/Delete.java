@@ -42,21 +42,16 @@ public class Delete implements Command {
     }
 
     /**
-     * Creates a memento to store the state of the selection before deletion.
-     * 
-     * @return A {@link Memento} representing the state of the selection before
-     *         deletion.
+     * Creates a memento for deletion.
      */
     public Memento getMemento() {
-        return new DeleteMemento(engine.getSelection().getBeginIndex(), engine.getSelection().getEndIndex());
+        return new DeleteMemento();
     }
 
     /**
-     * Restores the state of the selection from the provided memento.
-     * 
-     * @param memento The memento that holds the state to restore.
+     * Restores the state of the deletion.
      */
     public void setMemento(Memento memento) {
-        engine.delete();
+        //
     }
 }
