@@ -33,7 +33,7 @@ public class CopySelectedText implements Command {
     @Override
     public void execute() {
         this.engine.copySelectedText();
-        System.out.println("Selection copied!" + "\n");
+        System.out.println("Selection copied!");
         System.out.println("beginIndex:" + engine.getSelection().getBeginIndex() + ", endIndex:" + engine.getSelection().getEndIndex() + ", clipBoard:\"" + engine.getClipboardContents() + "\" \n");
 
         if (!manager.isReplaying()) {

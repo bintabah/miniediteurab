@@ -8,7 +8,6 @@ public class Stop implements Command {
 
     /**
      * Constructor for the stop recording command.
-     * 
      * @param recorder The recorder responsible for managing the recording process.
      */
     public Stop(Recorder recorder) {

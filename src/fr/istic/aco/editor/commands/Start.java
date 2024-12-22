@@ -5,11 +5,9 @@ import fr.istic.aco.editor.mementos.Memento;
 
 public class Start implements Command {
     private Recorder recorder;
-    private Memento m;
 
     /**
      * Constructor for the start recording command.
-     * 
      * @param recorder The recorder responsible for managing the recording process.
      */
     public Start(Recorder recorder) {

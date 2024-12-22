@@ -24,6 +24,7 @@ public class RecorderImpl implements Recorder {
     * Starts a new command recording.
     */
    public void start() {
+      commands.clear();
       this.recording = true;
    }
 

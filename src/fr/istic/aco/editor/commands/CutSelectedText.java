@@ -46,24 +46,15 @@ public class CutSelectedText implements Command {
     }
 
     /**
-     * Creates a memento capturing the state of the current selection.
-     * 
-     * The memento stores the beginning and end indices of the selection, which
-     * can be used to restore the selection state during replaying.
-     * 
-     * @return The memento encapsulating the selection state.
+     * Creates a memento to cut command.
      */
     public Memento getMemento() {
         return new CutMemento();
     }
 
     /**
-     * Restores the state of the selection from a memento.
-     * 
-     * This method sets the beginning and end indices of the selection
-     * based on the saved state in the provided memento.
-     * 
-     * @param memento The memento containing the saved selection state.
+     * Restores the memento.
+     * @param memento The memento containing the saved cut command.
      */
     public void setMemento(Memento memento) {
        //

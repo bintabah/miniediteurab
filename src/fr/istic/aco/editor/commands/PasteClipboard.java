@@ -10,12 +10,10 @@ import fr.istic.aco.editor.mementos.PasteClipboardMemento;
 public class PasteClipboard implements Command {
     private Engine engine;
     private Recorder recorder;
-    private Memento m;
     private UndoManager manager;
 
     /**
      * Constructor for the paste clipboard command.
-     * 
      * @param engine   The engine that manages the buffer.
      * @param recorder The recorder to save the command for undo/redo functionality.
      */
@@ -43,8 +41,6 @@ public class PasteClipboard implements Command {
         }
         if (recorder.isRecording()) {
             recorder.save(this);
-        } else if (recorder.isReplaying()) {
-            System.out.println("Replaying PasteClipboard Command");
         }
     }
 
