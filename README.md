@@ -144,16 +144,16 @@ Unit tests for verifying the functionality of each component in the Mini-Editeur
 ## How It Works
 
 1. **Command Design Pattern:**  
-   - Each editor action is encapsulated as a `Command` object, enabling clear separation of logic and extensibility.
+Each editor action is encapsulated as a `Command` object, enabling clear separation of logic and extensibility.
 
 2. **Memento for Undo/Redo:**  
-   - Commands save their state using `Mementos`, allowing seamless undo/redo and replay functionality.
+Commands save their state using `Mementos`, allowing seamless undo/redo and replay functionality.
 
 3. **Macro Recording:**  
-   - Users can record a sequence of commands, save it, and replay the macro at any time.
+Users can record a sequence of commands, save it, and replay the macro at any time.
 
 4. **User Interaction:**  
-   - The `UserInterface` component allows simulated user inputs, which are then executed via corresponding commands.
+The `UserInterface` component allows simulated user inputs, which are then executed via corresponding commands.
 
 ---
 
