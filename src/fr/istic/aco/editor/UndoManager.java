@@ -20,4 +20,6 @@ public interface UndoManager {
      * Redoes the last undone command.
      */
     public void redo();
+
+    public boolean isReplaying();
 }

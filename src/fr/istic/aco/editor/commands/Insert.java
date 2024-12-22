@@ -45,7 +45,9 @@ public class Insert implements Command {
         }
 
         this.engine.insert(this.userInterface.getText());
-        manager.store(new Pair<>(this, this.getMemento()));
+        if (!manager.isReplaying()) {
+            manager.store(new Pair<>(this, this.getMemento()));
+        }
         System.out.println("BufferContents:" + "\"" + this.engine.getBufferContents() + "\"");
         System.out.println("beginIndex:" + engine.getSelection().getBeginIndex() + ", endIndex:" + engine.getSelection().getEndIndex() + ", bufferEndIndex:" + engine.getSelection().getBufferEndIndex() + " \n");
     }
