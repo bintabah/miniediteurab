@@ -11,6 +11,16 @@
 
 The **Mini-Editeur AB** is a lightweight text editor project implemented in Java. It follows the Command design pattern and includes a Memento-based architecture to enable undo/redo functionalities and a macro recorder. The editor is structured into modular packages for clean separation of concerns, making it easy to extend and maintain.
 
+The development process uses a spiral model to manage three successive versions:
+1. **Version 1**: Provides the basic functionalities of the editor (inserting, deleting, selecting, etc.).
+2. **Version 2**: Adds the ability to record and replay user actions.
+3. **Version 3**: Introduces advanced undo/redo functionality with unlimited history, allowing the user to restore the editor's content to its initial state.
+
+Each version is maintained on its own branch:
+- **Version 1**: `branch v1`
+- **Version 2**: `branch v2`
+- **Version 3**: `branch v3`
+
 ---
 
 ## File Structure
@@ -104,6 +114,14 @@ Defines interfaces for key components:
 
 ### 6. **`mementos`**
 
+**Files:**
+- `CopyMemento.java`  
+- `CutMemento.java`  
+- `DeleteMemento.java`  
+- `InsertMemento.java`  
+- `PasteClipboardMemento.java`  
+- `SelectionChangeMemento.java`
+
 **Purpose:**  
 Implements the Memento design pattern to capture and restore object states:
 - Used by commands like `Undo`, `Redo`, and `Replay`.
@@ -113,8 +131,10 @@ Implements the Memento design pattern to capture and restore object states:
 ### 7. **`tests`**
 
 **Files:**  
-- `EditorTest.java`  
-- Other command and class-specific tests.
+- `EngineTest.java`  
+- `RecorderImplTest.java`  
+- `UndoManagerImplTest.java`  
+- `UserInterfaceImplTest.java`
 
 **Purpose:**  
 Unit tests for verifying the functionality of each component in the Mini-Editeur.
