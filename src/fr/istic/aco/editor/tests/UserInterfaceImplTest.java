@@ -2,10 +2,8 @@ package fr.istic.aco.editor.tests;
 
 import org.junit.jupiter.api.Test;
 
-import fr.istic.aco.editor.Engine;
-import fr.istic.aco.editor.EngineImpl;
-import fr.istic.aco.editor.UserInterface;
-import fr.istic.aco.editor.UserInterfaceImpl;
+import fr.istic.aco.editor.classes.EngineImpl;
+import fr.istic.aco.editor.classes.UserInterfaceImpl;
 import fr.istic.aco.editor.commands.Command;
 import fr.istic.aco.editor.commands.CopySelectedText;
 import fr.istic.aco.editor.commands.CutSelectedText;
@@ -13,9 +11,12 @@ import fr.istic.aco.editor.commands.Delete;
 import fr.istic.aco.editor.commands.Insert;
 import fr.istic.aco.editor.commands.PasteClipboard;
 import fr.istic.aco.editor.commands.SelectionChange;
+import fr.istic.aco.editor.interfaces.Engine;
+import fr.istic.aco.editor.interfaces.UserInterface;
 
 import static org.junit.jupiter.api.Assertions.*;
 import org.junit.jupiter.api.BeforeEach;
+import org.junit.jupiter.api.DisplayName;
 
 public class UserInterfaceImplTest {
     private UserInterface userInterface;
@@ -48,6 +49,7 @@ public class UserInterfaceImplTest {
     }
 
     @Test
+    @DisplayName("Test inserting text into the buffer and updating the selection")
     public void insertText() {
         userInterface.setText("salut");
         userInterface.playCommand("insert");
@@ -79,6 +81,7 @@ public class UserInterfaceImplTest {
     }
 
     @Test
+    @DisplayName("Test deleting selected text from the buffer")
     public void deleteText() {
         userInterface.setText("salut");
         userInterface.playCommand("insert");
@@ -93,6 +96,7 @@ public class UserInterfaceImplTest {
     }
 
     @Test
+    @DisplayName("Test copying selected text to the clipboard")
     public void copyText() {
         userInterface.setText("salut");
         userInterface.playCommand("insert");
@@ -107,6 +111,7 @@ public class UserInterfaceImplTest {
     }
 
     @Test
+    @DisplayName("Test cutting selected text and saving it to the clipboard")
     public void cutText() {
         userInterface.setText("salut");
         userInterface.playCommand("insert");
@@ -120,6 +125,7 @@ public class UserInterfaceImplTest {
     }
 
     @Test
+    @DisplayName("Test pasting clipboard content into the buffer at the selection")
     public void pasteText(){
         userInterface.setText("hello");
         userInterface.playCommand("insert");

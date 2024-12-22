@@ -1,4 +1,4 @@
-package fr.istic.aco.editor;
+package fr.istic.aco.editor.classes;
 
 import java.io.IOException;
 import java.io.InputStream;
@@ -7,6 +7,7 @@ import java.util.Map;
 import java.util.Scanner;
 
 import fr.istic.aco.editor.commands.Command;
+import fr.istic.aco.editor.interfaces.UserInterface;
 
 public class UserInterfaceImpl implements UserInterface {
     private String text;

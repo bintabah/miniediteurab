@@ -1,11 +1,15 @@
 package fr.istic.aco.editor;
 
+import fr.istic.aco.editor.classes.EngineImpl;
+import fr.istic.aco.editor.classes.UserInterfaceImpl;
 import fr.istic.aco.editor.commands.CopySelectedText;
 import fr.istic.aco.editor.commands.CutSelectedText;
 import fr.istic.aco.editor.commands.Delete;
 import fr.istic.aco.editor.commands.Insert;
 import fr.istic.aco.editor.commands.PasteClipboard;
 import fr.istic.aco.editor.commands.SelectionChange;
+import fr.istic.aco.editor.interfaces.Engine;
+import fr.istic.aco.editor.interfaces.UserInterface;
 
 public class Editor {
     private UserInterface userInterface;

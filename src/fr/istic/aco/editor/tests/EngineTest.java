@@ -3,9 +3,9 @@ package fr.istic.aco.editor.tests;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
 
-import fr.istic.aco.editor.Engine;
-import fr.istic.aco.editor.EngineImpl;
-import fr.istic.aco.editor.Selection;
+import fr.istic.aco.editor.classes.EngineImpl;
+import fr.istic.aco.editor.interfaces.Engine;
+import fr.istic.aco.editor.interfaces.Selection;
 
 import static org.junit.jupiter.api.Assertions.*;
 
@@ -18,10 +18,6 @@ class EngineTest {
     void setUp() {
         engine = new EngineImpl();
         selection = engine.getSelection();
-    }
-
-    private void todo() {
-        fail("Unimplemented test");
     }
 
     @Test
@@ -38,6 +34,7 @@ class EngineTest {
     }
 
     @Test
+    @DisplayName("Buffer contents must correctly reflect insertions")
     void getBufferContents() {
         assertEquals("", engine.getBufferContents());
         engine.insert("abcdef");
@@ -45,6 +42,7 @@ class EngineTest {
     }
 
     @Test
+    @DisplayName("Clipboard contents must update correctly after copying")
     void getClipboardContents() {
         assertEquals("", engine.getClipboardContents());
         engine.copySelectedText();
@@ -59,6 +57,7 @@ class EngineTest {
     }
 
     @Test
+    @DisplayName("Buffer and clipboard must update correctly after cutting selected text")
     void cutSelectedText() {
         engine.insert("abcdef");
         selection.setBeginIndex(0);
@@ -69,6 +68,7 @@ class EngineTest {
     }
 
     @Test
+    @DisplayName("Clipboard contents must match the selected text after copying")
     void copySelectedText() {
         engine.insert("abcdef");
         selection.setBeginIndex(0);
@@ -83,6 +83,7 @@ class EngineTest {
     }
 
     @Test
+    @DisplayName("Buffer contents must reflect the insertion of clipboard contents at the correct position")
     void pasteClipboard() {
         engine.insert("abcdef");
         selection.setBeginIndex(0);
