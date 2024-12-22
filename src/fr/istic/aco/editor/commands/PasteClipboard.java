@@ -25,6 +25,12 @@ public class PasteClipboard implements Command {
      * If recording is enabled, it saves the command. If the recorder is replaying,
      * it prints a replay message.
      */
+    /**
+     * Executes the paste clipboard command by pasting content from the clipboard
+     * into the editor's buffer at the current selection position.
+     * If recording is enabled, it saves the command. If the recorder is replaying,
+     * it prints a replay message.
+     */
     @Override
     public void execute() {
         engine.pasteClipboard();

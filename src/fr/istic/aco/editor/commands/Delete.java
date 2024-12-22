@@ -15,6 +15,12 @@ public class Delete implements Command {
      * @param engine   The editor where the deletion should take place.
      * @param recorder The recorder that keeps track of the actions.
      */
+    /**
+     * Constructor for the delete command.
+     * 
+     * @param engine   The editor where the deletion should take place.
+     * @param recorder The recorder that keeps track of the actions.
+     */
     public Delete(Engine engine, Recorder recorder) {
         this.engine = engine;
         this.recorder = recorder;
@@ -25,9 +31,16 @@ public class Delete implements Command {
      * After the deletion, it prints a message and saves the action if recording is
      * enabled.
      */
+    /**
+     * Executes the delete command by calling the {@link Engine#delete()} method.
+     * After the deletion, it prints a message and saves the action if recording is
+     * enabled.
+     */
     public void execute() {
         engine.delete();
         System.out.println("Selection deleted!");
+        System.out.println("BufferContents:" + "\"" + this.engine.getBufferContents() + "\"");
+        System.out.println("beginIndex:" + engine.getSelection().getBeginIndex() + ", endIndex:" + engine.getSelection().getEndIndex() + ", bufferEndIndex:" + engine.getSelection().getBufferEndIndex() + " \n");
         System.out.println("BufferContents:" + "\"" + this.engine.getBufferContents() + "\"");
         System.out.println("beginIndex:" + engine.getSelection().getBeginIndex() + ", endIndex:" + engine.getSelection().getEndIndex() + ", bufferEndIndex:" + engine.getSelection().getBufferEndIndex() + " \n");
 

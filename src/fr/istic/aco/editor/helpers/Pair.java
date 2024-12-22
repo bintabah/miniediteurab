@@ -9,10 +9,16 @@ public class Pair<T1, T2> {
         this.second = second;
     }
 
+    /*
+     * Returns the first element of the pair.
+     */
     public T1 getFirst() {
         return first;
     }
 
+    /*
+     * Returns the second element of the pair.
+     */
     public T2 getSecond() {
         return second;
     }

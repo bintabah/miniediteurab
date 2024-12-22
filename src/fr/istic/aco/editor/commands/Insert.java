@@ -31,10 +31,17 @@ public class Insert implements Command {
      * replaying,
      * it prints a replay message.
      */
+    /**
+     * Executes the insert command by inserting text into the buffer.
+     * If the recorder is active, it saves the command. If the recorder is
+     * replaying,
+     * it prints a replay message.
+     */
     @Override
     public void execute() {
         if (recorder.isRecording()) {
             recorder.save(this);
+        } else if (recorder.isReplaying()) {
         } else if (recorder.isReplaying()) {
             System.out.println("Replaying Insert Command");
         }
@@ -50,11 +57,21 @@ public class Insert implements Command {
      * 
      * @return A {@link Memento} representing the inserted text.
      */
+    /**
+     * Creates a memento to store the inserted text.
+     * 
+     * @return A {@link Memento} representing the inserted text.
+     */
     public Memento getMemento() {
         this.m = new InsertMemento(this.userInterface.getText());
         return m;
     }
 
+    /**
+     * Restores the inserted text from the given memento.
+     * 
+     * @param memento The memento containing the state of the inserted text.
+     */
     /**
      * Restores the inserted text from the given memento.
      * 

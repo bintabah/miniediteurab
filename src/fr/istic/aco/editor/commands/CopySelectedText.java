@@ -25,6 +25,12 @@ public class CopySelectedText implements Command {
      * If the recorder is in recording mode, saves the command for potential
      * playback.
      */
+    /**
+     * Executes the command to copy the currently selected text.
+     * 
+     * If the recorder is in recording mode, saves the command for potential
+     * playback.
+     */
     @Override
     public void execute() {
         this.engine.copySelectedText();

@@ -92,6 +92,11 @@ public class UserInterfaceImpl implements UserInterface {
             throw new IllegalArgumentException("Command " + id + " not found!");
         }
         command.execute();
+        Command command = commands.get(id);
+        if (command == null) {
+            throw new IllegalArgumentException("Command " + id + " not found!");
+        }
+        command.execute();
     }
  
     /**
@@ -99,6 +104,7 @@ public class UserInterfaceImpl implements UserInterface {
      */
     @Override
     public void setReadStream(InputStream inputStream) {
+        if (inputStream == null) {
         if (inputStream == null) {
             throw new IllegalArgumentException("null inputStream");
         }
@@ -158,6 +164,7 @@ public class UserInterfaceImpl implements UserInterface {
      * Reads the user input
      */
     private String readUserInput() throws IOException {
+        if (scanner == null) {
         if (scanner == null) {
             throw new IllegalArgumentException("null scanner");
         }

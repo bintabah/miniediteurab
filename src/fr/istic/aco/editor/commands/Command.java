@@ -4,6 +4,15 @@ import fr.istic.aco.editor.mementos.Memento;
 
 public interface Command {
     void execute();
+
+    /**
+     * 
+     * @return a {@link Memento} representing the state of the command.
+     */
     Memento getMemento();
-    void setMemento(Memento memento);
+    
+    /**
+     * Restores the state of the command from a memento.
+     */
+    void setMemento(Memento m);
 }

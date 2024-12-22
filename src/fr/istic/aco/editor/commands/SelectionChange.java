@@ -28,6 +28,11 @@ public class SelectionChange implements Command {
      * in the engine based on user input.
      * If recording is enabled, it saves the command.
      */
+    /**
+     * Executes the selection change command by updating the selection indices
+     * in the engine based on user input.
+     * If recording is enabled, it saves the command.
+     */
     public void execute() {
         int beginIndex = userInterface.getBegin();
         int endIndex = userInterface.getEnd();

@@ -66,6 +66,7 @@ public class Editor {
         userInterface.addCommand("cut", new CutSelectedText(engine, recorder));
         userInterface.addCommand("delete", new Delete(engine, recorder));
         userInterface.addCommand("insert", new Insert(engine, userInterface, recorder));
+        userInterface.addCommand("insert", new Insert(engine, userInterface, recorder));
         userInterface.addCommand("paste", new PasteClipboard(engine, recorder));
         userInterface.addCommand("select", new SelectionChange(engine, userInterface, recorder));
         userInterface.addCommand("start", new Start(recorder));

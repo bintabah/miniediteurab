@@ -25,7 +25,8 @@ public class EngineImpl implements Engine {
     }
 
     /**
-     * Provides the whole contents of the buffer, adefine the main method as: public static void main(String[] args)s a string
+     * Provides the whole contents of the buffer, adefine the main method as: public
+     * static void main(String[] args)s a string
      *
      * @return a copy of the buffer's contents
      */
@@ -62,7 +63,7 @@ public class EngineImpl implements Engine {
      */
     @Override
     public void copySelectedText() {
-       this.clipBoard = this.buffer.substring(this.getSelection().getBeginIndex(), this.getSelection().getEndIndex());
+        this.clipBoard = this.buffer.substring(this.getSelection().getBeginIndex(), this.getSelection().getEndIndex());
     }
 
     /**

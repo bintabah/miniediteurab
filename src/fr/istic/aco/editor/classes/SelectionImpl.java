@@ -8,9 +8,6 @@ public class SelectionImpl implements Selection {
     private int endIndex;
     private final int BUFFER_BEGIN_INDEX;
 
-    /*
-     * Constructor
-     */
     public SelectionImpl(StringBuilder buffer) {
         this.buffer = buffer;
         BUFFER_BEGIN_INDEX = 0;
@@ -22,10 +19,10 @@ public class SelectionImpl implements Selection {
      * Provides the index of the first character designated
      * by the selection.
      *
-     * @return
+     * @return the begin index
      */
     @Override
-    public int getBeginIndex(){
+    public int getBeginIndex() {
         return this.beginIndex;
     }
 
@@ -37,7 +34,7 @@ public class SelectionImpl implements Selection {
      * @return the end index
      */
     @Override
-    public int getEndIndex(){
+    public int getEndIndex() {
         return this.endIndex;
     }
 
@@ -47,7 +44,7 @@ public class SelectionImpl implements Selection {
      * @return the buffer's begin index
      */
     @Override
-    public int getBufferBeginIndex(){
+    public int getBufferBeginIndex() {
         return this.BUFFER_BEGIN_INDEX;
     }
 
@@ -58,7 +55,7 @@ public class SelectionImpl implements Selection {
      * @return the post end buffer index
      */
     @Override
-    public int getBufferEndIndex(){
+    public int getBufferEndIndex() {
         return this.buffer.length();
     }
 
@@ -83,8 +80,8 @@ public class SelectionImpl implements Selection {
      * @throws IndexOutOfBoundsException if the beginIndex is out of bounds
      */
     @Override
-    public void setEndIndex(int endIndex){
-        if (endIndex > this.buffer.length() || endIndex < this.BUFFER_BEGIN_INDEX || endIndex < this.beginIndex){
+    public void setEndIndex(int endIndex) {
+        if (endIndex > this.buffer.length() || endIndex < this.BUFFER_BEGIN_INDEX || endIndex < this.beginIndex) {
             throw new IndexOutOfBoundsException("endIndex");
         }
         this.endIndex = endIndex;

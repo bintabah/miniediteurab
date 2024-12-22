@@ -41,6 +41,7 @@ public class UserInterfaceImplTest {
         recorder = new RecorderImpl();
         copyCommand = new CopySelectedText(engine, recorder);
         deleteCommand = new Delete(engine, recorder);
+        deleteCommand = new Delete(engine, recorder);
         insertCommand = new Insert(engine, userInterface, recorder);
         selectionChange = new SelectionChange(engine, userInterface, recorder);
         cutCommand = new CutSelectedText(engine, recorder);
