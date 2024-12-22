@@ -33,10 +33,16 @@ public class Replay implements Command {
         System.out.println(".... Commands replayed! ......" + "\n");
     }
 
+    /*
+     * No memento to set for the replay command.
+     */
     public void setMemento(Memento memento) {
         //no memento to set
     }
 
+    /*
+     * No memento to return for the replay command.
+     */
     public Memento getMemento() {
         //no memento to return
         return null;

@@ -6,7 +6,6 @@ import fr.istic.aco.editor.commands.Command;
  * Interface Recorder - Gère l'enregistrement et la relecture des commandes.
  */
 public interface Recorder {
-
    /**
     * Starts a new command recording.
     * All commands executed after this method is called will be recorded.
@@ -38,5 +37,9 @@ public interface Recorder {
     */
    public boolean isRecording();
 
+   /**
+    * Checks if the recorder is currently replaying commands.
+    * @return true if the recorder is replaying, false otherwise.
+    */
    public boolean isReplaying();
 }

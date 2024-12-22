@@ -5,6 +5,9 @@ import fr.istic.aco.editor.interfaces.Recorder;
 import fr.istic.aco.editor.mementos.DeleteMemento;
 import fr.istic.aco.editor.mementos.Memento;
 
+/**
+ * Delete - Command for deleting text in the editor.
+ */
 public class Delete implements Command {
     private Engine engine;
     private Recorder recorder;

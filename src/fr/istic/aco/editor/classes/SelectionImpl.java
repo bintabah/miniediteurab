@@ -11,6 +11,10 @@ public class SelectionImpl implements Selection {
     private int endIndex;
     private final int BUFFER_BEGIN_INDEX;
 
+    /**
+     * Constructor for the SelectionImpl class.
+     * @param buffer, the buffer to be used for selection
+     */
     public SelectionImpl(StringBuilder buffer) {
         this.buffer = buffer;
         BUFFER_BEGIN_INDEX = 0;

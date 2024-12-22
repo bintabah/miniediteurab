@@ -23,11 +23,17 @@ public class Exit implements Command {
         System.exit(0);
     }
  
+    /**
+     * No memento to set for the exit command.
+     */
     @Override
     public void setMemento(Memento memento) {
         //no memento to set
     }
 
+    /**
+     * No memento to return for the exit command.
+     */
     @Override
     public Memento getMemento() {
         //no memento to return

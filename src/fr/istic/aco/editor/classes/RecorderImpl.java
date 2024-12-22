@@ -15,6 +15,9 @@ public class RecorderImpl implements Recorder {
    private boolean replaying;
    private List<Pair<Command, Memento>> commands;
 
+   /**
+    * Constructor for the RecorderImpl class.
+    */
    public RecorderImpl() {
       this.recording = false;
       this.replaying = false;

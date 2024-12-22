@@ -7,7 +7,6 @@ package fr.istic.aco.editor.interfaces;
  * @version 1.0
  */
 public interface Engine {
-
     /**
      * Provides access to the selection control object
      * @return the selection object
