@@ -3,9 +3,8 @@ package fr.istic.aco.editor.classes;
 import java.util.List;
 import java.util.ArrayList;
 
-import fr.istic.aco.editor.Pair;
-import fr.istic.aco.editor.Recorder;
 import fr.istic.aco.editor.commands.Command;
+import fr.istic.aco.editor.helpers.Pair;
 import fr.istic.aco.editor.mementos.Memento;
 
 /**

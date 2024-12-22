@@ -1,7 +1,5 @@
 package fr.istic.aco.editor.classes;
 
-import fr.istic.aco.editor.Selection;
-
 public class SelectionImpl implements Selection {
     private StringBuilder buffer;
     private int beginIndex;

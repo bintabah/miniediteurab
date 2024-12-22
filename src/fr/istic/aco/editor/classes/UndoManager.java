@@ -1,6 +1,7 @@
-package fr.istic.aco.editor;
+package fr.istic.aco.editor.classes;
 
 import fr.istic.aco.editor.commands.Command;
+import fr.istic.aco.editor.helpers.Pair;
 import fr.istic.aco.editor.mementos.Memento;
 
 public interface UndoManager {

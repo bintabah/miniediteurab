@@ -1,6 +1,6 @@
 package fr.istic.aco.editor.commands;
 
-import fr.istic.aco.editor.UndoManager;
+import fr.istic.aco.editor.classes.UndoManager;
 import fr.istic.aco.editor.mementos.Memento;
 
 public class Undo implements Command {

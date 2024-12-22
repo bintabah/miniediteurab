@@ -6,7 +6,6 @@ import java.util.HashMap;
 import java.io.IOException;
 import java.io.InputStream;
 
-import fr.istic.aco.editor.UserInterface;
 import fr.istic.aco.editor.commands.Command;
 
 public class UserInterfaceImpl implements UserInterface {

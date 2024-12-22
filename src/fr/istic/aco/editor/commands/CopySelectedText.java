@@ -1,9 +1,9 @@
 package fr.istic.aco.editor.commands;
 
-import fr.istic.aco.editor.Engine;
-import fr.istic.aco.editor.Pair;
-import fr.istic.aco.editor.Recorder;
-import fr.istic.aco.editor.UndoManager;
+import fr.istic.aco.editor.classes.Engine;
+import fr.istic.aco.editor.classes.Recorder;
+import fr.istic.aco.editor.classes.UndoManager;
+import fr.istic.aco.editor.helpers.Pair;
 import fr.istic.aco.editor.mementos.CopyMemento;
 import fr.istic.aco.editor.mementos.Memento;
 

@@ -3,9 +3,9 @@ package fr.istic.aco.editor.tests;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
 
-import fr.istic.aco.editor.Engine;
-import fr.istic.aco.editor.Selection;
+import fr.istic.aco.editor.classes.Engine;
 import fr.istic.aco.editor.classes.EngineImpl;
+import fr.istic.aco.editor.classes.Selection;
 
 import static org.junit.jupiter.api.Assertions.*;
 

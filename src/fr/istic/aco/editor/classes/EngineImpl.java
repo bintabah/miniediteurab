@@ -1,8 +1,5 @@
 package fr.istic.aco.editor.classes;
 
-import fr.istic.aco.editor.Engine;
-import fr.istic.aco.editor.Selection;
-
 public class EngineImpl implements Engine {
     private String clipBoard;
     private StringBuilder buffer;
