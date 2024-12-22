@@ -4,13 +4,15 @@ import fr.istic.aco.editor.interfaces.Engine;
 import fr.istic.aco.editor.interfaces.Recorder;import fr.istic.aco.editor.mementos.CopyMemento;
 import fr.istic.aco.editor.mementos.Memento;
 
+/**
+ * CopySelectedText - Represents the command to copy the currently selected text.
+ */
 public class CopySelectedText implements Command {
     private Engine engine;
     private Recorder recorder;
 
     /**
      * Constructs a new {@code CopySelectedText} command.
-     * 
      * @param engine
      * @param recorder
      */
@@ -21,15 +23,7 @@ public class CopySelectedText implements Command {
 
     /**
      * Executes the command to copy the currently selected text.
-     * 
-     * If the recorder is in recording mode, saves the command for potential
-     * playback.
-     */
-    /**
-     * Executes the command to copy the currently selected text.
-     * 
-     * If the recorder is in recording mode, saves the command for potential
-     * playback.
+     * If the recorder is in recording, saves the command for potential playback.
      */
     @Override
     public void execute() {

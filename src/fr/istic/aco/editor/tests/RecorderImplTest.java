@@ -4,8 +4,6 @@ import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.DisplayName;
  
-import static org.junit.jupiter.api.Assertions.*;
- 
 import fr.istic.aco.editor.classes.EngineImpl;
 import fr.istic.aco.editor.classes.RecorderImpl;
 import fr.istic.aco.editor.classes.UserInterfaceImpl;
@@ -21,7 +19,12 @@ import fr.istic.aco.editor.interfaces.UserInterface;
 import fr.istic.aco.editor.commands.CutSelectedText;
 import fr.istic.aco.editor.commands.Delete;
 import fr.istic.aco.editor.commands.CopySelectedText;
+
+import static org.junit.jupiter.api.Assertions.*;
  
+/**
+ * RecorderImplTest - Tests the RecorderImpl class.
+ */
 public class RecorderImplTest {
     private RecorderImpl recorder;
     private Engine engine;

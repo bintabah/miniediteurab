@@ -16,6 +16,10 @@ import fr.istic.aco.editor.commands.Exit;
 import fr.istic.aco.editor.commands.Insert;
 import fr.istic.aco.editor.commands.PasteClipboard;
 import fr.istic.aco.editor.commands.SelectionChange;
+
+/**
+ * Editor - Main class for the editor.
+ */
 public class Editor {
     private UserInterface userInterface;
     private Engine engine;

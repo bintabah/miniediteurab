@@ -2,13 +2,15 @@ package fr.istic.aco.editor.tests;
  
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
- 
+
 import fr.istic.aco.editor.classes.EngineImpl;
 import fr.istic.aco.editor.interfaces.Engine;
 import fr.istic.aco.editor.interfaces.Selection;
- 
+
 import static org.junit.jupiter.api.Assertions.*;
- 
+/**
+ * EngineTest - Tests the Engine class.
+ */
 class EngineTest {
     private Engine engine;
     private Selection selection;

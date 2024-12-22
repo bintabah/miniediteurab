@@ -2,6 +2,9 @@ package fr.istic.aco.editor.classes;
 
 import fr.istic.aco.editor.interfaces.Selection;
 
+/**
+ * class SelectionImpl - Manages the selection of text in the buffer.
+ */
 public class SelectionImpl implements Selection {
     private StringBuilder buffer;
     private int beginIndex;
@@ -30,7 +33,6 @@ public class SelectionImpl implements Selection {
      * Provides the index of the first character
      * after the last character designated
      * by the selection.
-     *
      * @return the end index
      */
     @Override
@@ -61,7 +63,6 @@ public class SelectionImpl implements Selection {
 
     /**
      * Changes the value of the begin index of the selection
-     *
      * @param beginIndex, must be within the buffer index range
      * @throws IndexOutOfBoundsException if the beginIndex is out of bounds
      */
@@ -75,7 +76,6 @@ public class SelectionImpl implements Selection {
 
     /**
      * Changes the value of the end index of the selection
-     *
      * @param endIndex, must be within the buffer index range
      * @throws IndexOutOfBoundsException if the beginIndex is out of bounds
      */

@@ -1,5 +1,8 @@
 package fr.istic.aco.editor.mementos;
 
+/**
+ * InsertMemento - Represents a memento for the insert command.
+ */
 public class InsertMemento implements Memento {
     private String text;
 

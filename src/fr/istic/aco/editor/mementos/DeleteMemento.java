@@ -1,8 +1,7 @@
 package fr.istic.aco.editor.mementos;
 
 /**
- * Memento class to store the state of the selection during a delete operation.
- * It encapsulates the begin and end indices of the selection.
+ * Memento class for delete operation.
  */
 public class DeleteMemento implements Memento {
     /**

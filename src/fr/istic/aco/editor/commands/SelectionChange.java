@@ -6,6 +6,9 @@ import fr.istic.aco.editor.interfaces.UserInterface;
 import fr.istic.aco.editor.mementos.Memento;
 import fr.istic.aco.editor.mementos.SelectionChangeMemento;
 
+/**
+ * SelectionChange - Represents the command to change the selection indices.
+ */
 public class SelectionChange implements Command {
     private Engine engine;
     private UserInterface userInterface;
@@ -28,11 +31,6 @@ public class SelectionChange implements Command {
      * in the engine based on user input.
      * If recording is enabled, it saves the command.
      */
-    /**
-     * Executes the selection change command by updating the selection indices
-     * in the engine based on user input.
-     * If recording is enabled, it saves the command.
-     */
     public void execute() {
         int beginIndex = userInterface.getBegin();
         int endIndex = userInterface.getEnd();
@@ -40,7 +38,6 @@ public class SelectionChange implements Command {
         engine.getSelection().setBeginIndex(beginIndex);
         engine.getSelection().setEndIndex(endIndex);
         System.out.println("Selection done!");
-
         System.out.println("beginIndex:" + beginIndex + ", endIndex:" + endIndex + ", bufferEndIndex:" + engine.getSelection().getBufferEndIndex() + ", selection:" + "\"" + engine.getBufferContents().substring(beginIndex, endIndex) + "\"" + " \n");
 
         if (recorder.isRecording()) {

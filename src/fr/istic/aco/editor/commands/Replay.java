@@ -2,6 +2,9 @@ package fr.istic.aco.editor.commands;
 
 import fr.istic.aco.editor.interfaces.Recorder;import fr.istic.aco.editor.mementos.Memento;
 
+/**
+ * Replay - Represents the command to replay the recorded commands.
+ */
 public class Replay implements Command {
     private Recorder recorder;
 

@@ -1,20 +1,13 @@
 package fr.istic.aco.editor.mementos;
 
+/**
+ * PasteClipboardMemento - Represents a memento for the paste clipboard command.
+ */
 public class PasteClipboardMemento implements Memento {
-    private String text;
 
     /**
      * Constructor to create a PasteClipboardMemento.
-     * @param text the text of clipboard
      */
-    public PasteClipboardMemento(String text) {
-        this.text = text;
-    }
-
-    /*
-     * Get the text of clipboard.
-     */
-    public String getText() {
-        return text;
+    public PasteClipboardMemento() {
     }
 }

@@ -3,6 +3,9 @@ package fr.istic.aco.editor.classes;
 import fr.istic.aco.editor.interfaces.Engine;
 import fr.istic.aco.editor.interfaces.Selection;
 
+/**
+ * class EngineImpl - Manages the text editing operations.
+ */
 public class EngineImpl implements Engine {
     private String clipBoard;
     private StringBuilder buffer;
@@ -16,7 +19,6 @@ public class EngineImpl implements Engine {
 
     /**
      * Provides access to the selection control object
-     *
      * @return the selection object
      */
     @Override
@@ -25,9 +27,7 @@ public class EngineImpl implements Engine {
     }
 
     /**
-     * Provides the whole contents of the buffer, adefine the main method as: public
-     * static void main(String[] args)s a string
-     *
+     * Provides the whole contents of the buffer
      * @return a copy of the buffer's contents
      */
     @Override
@@ -37,7 +37,6 @@ public class EngineImpl implements Engine {
 
     /**
      * Provides the clipboard contents
-     *
      * @return a copy of the clipboard's contents
      */
     @Override
@@ -47,8 +46,7 @@ public class EngineImpl implements Engine {
 
     /**
      * Removes the text within the interval
-     * specified by the selection control object,
-     * from the buffer.
+     * specified by the selection from the buffer.
      */
     @Override
     public void cutSelectedText() {
@@ -58,8 +56,7 @@ public class EngineImpl implements Engine {
 
     /**
      * Copies the text within the interval
-     * specified by the selection control object
-     * into the clipboard.
+     * specified by the selection into the clipboard.
      */
     @Override
     public void copySelectedText() {

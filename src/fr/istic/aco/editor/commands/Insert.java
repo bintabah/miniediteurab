@@ -6,6 +6,9 @@ import fr.istic.aco.editor.interfaces.UserInterface;
 import fr.istic.aco.editor.mementos.InsertMemento;
 import fr.istic.aco.editor.mementos.Memento;
 
+/**
+ * Insert - Represents the command to insert text into the buffer.
+ */
 public class Insert implements Command {
     private Engine engine;
     private UserInterface userInterface;
@@ -14,7 +17,6 @@ public class Insert implements Command {
 
     /**
      * Constructor for the insert command.
-     * 
      * @param engine        The engine that manages the buffer.
      * @param userInterface The user interface providing the text to be inserted.
      * @param recorder      The recorder to save the commands.
@@ -27,26 +29,14 @@ public class Insert implements Command {
 
     /**
      * Executes the insert command by inserting text into the buffer.
-     * If the recorder is active, it saves the command. If the recorder is
-     * replaying,
-     * it prints a replay message.
-     */
-    /**
-     * Executes the insert command by inserting text into the buffer.
-     * If the recorder is active, it saves the command. If the recorder is
-     * replaying,
-     * it prints a replay message.
+     * If the recorder is active, it saves the command.
      */
     @Override
     public void execute() {
+        engine.insert(this.userInterface.getText());
         if (recorder.isRecording()) {
             recorder.save(this);
-        } else if (recorder.isReplaying()) {
-        } else if (recorder.isReplaying()) {
-            System.out.println("Replaying Insert Command");
         }
-
-        this.engine.insert(this.userInterface.getText());
 
         System.out.println("BufferContents:" + "\"" + this.engine.getBufferContents() + "\"");
         System.out.println("beginIndex:" + engine.getSelection().getBeginIndex() + ", endIndex:" + engine.getSelection().getEndIndex() + ", bufferEndIndex:" + engine.getSelection().getBufferEndIndex() + " \n");
@@ -54,12 +44,6 @@ public class Insert implements Command {
 
     /**
      * Creates a memento to store the inserted text.
-     * 
-     * @return A {@link Memento} representing the inserted text.
-     */
-    /**
-     * Creates a memento to store the inserted text.
-     * 
      * @return A {@link Memento} representing the inserted text.
      */
     public Memento getMemento() {
@@ -69,12 +53,6 @@ public class Insert implements Command {
 
     /**
      * Restores the inserted text from the given memento.
-     * 
-     * @param memento The memento containing the state of the inserted text.
-     */
-    /**
-     * Restores the inserted text from the given memento.
-     * 
      * @param memento The memento containing the state of the inserted text.
      */
     public void setMemento(Memento memento) {

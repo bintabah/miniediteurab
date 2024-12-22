@@ -2,7 +2,13 @@ package fr.istic.aco.editor.commands;
 
 import fr.istic.aco.editor.mementos.Memento;
 
+/**
+ * Command - Represents an operation that can be executed on the editor.
+ */
 public interface Command {
+    /**
+     * Executes the command.
+     */
     void execute();
 
     /**

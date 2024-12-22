@@ -5,10 +5,12 @@ import java.util.Scanner;
 import java.util.HashMap;
 import java.io.IOException;
 import java.io.InputStream;
- 
 import fr.istic.aco.editor.commands.Command;
 import fr.istic.aco.editor.interfaces.UserInterface;
  
+/**
+ * class UserInterfaceImpl - Manages the user interface of the editor.
+ */
 public class UserInterfaceImpl implements UserInterface {
     private String text;
     private int begin;
@@ -100,7 +102,6 @@ public class UserInterfaceImpl implements UserInterface {
     @Override
     public void setReadStream(InputStream inputStream) {
         if (inputStream == null) {
-        if (inputStream == null) {
             throw new IllegalArgumentException("null inputStream");
         }
         this.scanner = new Scanner(inputStream);
@@ -159,7 +160,6 @@ public class UserInterfaceImpl implements UserInterface {
      * Reads the user input
      */
     private String readUserInput() throws IOException {
-        if (scanner == null) {
         if (scanner == null) {
             throw new IllegalArgumentException("null scanner");
         }

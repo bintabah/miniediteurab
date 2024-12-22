@@ -5,6 +5,9 @@ import fr.istic.aco.editor.interfaces.Recorder;
 import fr.istic.aco.editor.mementos.Memento;
 import fr.istic.aco.editor.mementos.PasteClipboardMemento;
 
+/**
+ * PasteClipboard - Represents the command to paste the clipboard contents into the buffer.
+ */
 public class PasteClipboard implements Command {
     private Engine engine;
     private Recorder recorder;
@@ -22,14 +25,7 @@ public class PasteClipboard implements Command {
     /**
      * Executes the paste clipboard command by pasting content from the clipboard
      * into the editor's buffer at the current selection position.
-     * If recording is enabled, it saves the command. If the recorder is replaying,
-     * it prints a replay message.
-     */
-    /**
-     * Executes the paste clipboard command by pasting content from the clipboard
-     * into the editor's buffer at the current selection position.
-     * If recording is enabled, it saves the command. If the recorder is replaying,
-     * it prints a replay message.
+     * If recording is enabled, it saves the command.
      */
     @Override
     public void execute() {
@@ -38,7 +34,6 @@ public class PasteClipboard implements Command {
         System.out.println("BufferContents:" + "\"" + this.engine.getBufferContents() + "\"");
         System.out.println("beginIndex:" + engine.getSelection().getBeginIndex() + ", endIndex:" + engine.getSelection().getEndIndex() + ", bufferEndIndex:" + engine.getSelection().getBufferEndIndex() + " \n");
 
-
         if (recorder.isRecording()) {
             recorder.save(this);
         }
@@ -46,16 +41,14 @@ public class PasteClipboard implements Command {
 
     /**
      * Creates a memento to store the state of the clipboard before the paste operation.
-     *
      * @return A {@link Memento} representing the clipboard state.
      */
     public Memento getMemento() {
-        return new PasteClipboardMemento(this.engine.getClipboardContents());
+        return new PasteClipboardMemento();
     }
 
     /**
      * Restores the clipboard content from the given memento.
-     * 
      * @param memento The memento containing the clipboard state.
      */
     public void setMemento(Memento memento) {

@@ -2,6 +2,9 @@ package fr.istic.aco.editor.commands;
 
 import fr.istic.aco.editor.interfaces.Recorder;import fr.istic.aco.editor.mementos.Memento;
 
+/**
+ * Start - Represents the command to start recording commands.
+ */
 public class Stop implements Command {
     private Recorder recorder;
 
@@ -15,15 +18,7 @@ public class Stop implements Command {
 
     /**
      * Executes the stop recording command.
-     * It checks whether recording is in progress and stops it,
-     * or prints an appropriate message if recording was not started or is in replay
-     * mode.
-     */
-    /**
-     * Executes the stop recording command.
-     * It checks whether recording is in progress and stops it,
-     * or prints an appropriate message if recording was not started or is in replay
-     * mode.
+     * It checks whether recording is in progress and stops it.
      */
     @Override
     public void execute() {
