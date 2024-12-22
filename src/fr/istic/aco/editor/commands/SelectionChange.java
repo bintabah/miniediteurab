@@ -42,7 +42,9 @@ public class SelectionChange implements Command {
         engine.getSelection().setEndIndex(endIndex);
         System.out.println("Selection done!");
 
-        manager.store(new Pair<>(this, this.getMemento()));
+        if (!manager.isReplaying()) {
+            manager.store(new Pair<>(this, this.getMemento()));
+        }
         System.out.println("beginIndex:" + beginIndex + ", endIndex:" + endIndex + ", bufferEndIndex:" + engine.getSelection().getBufferEndIndex() + ", selection:" + "\"" + engine.getBufferContents().substring(beginIndex, endIndex) + "\"" + " \n");
 
         if (recorder.isRecording()) {
