@@ -3,6 +3,10 @@ package fr.istic.aco.editor.commands;
 import fr.istic.aco.editor.interfaces.Recorder;
 import fr.istic.aco.editor.mementos.Memento;
 
+/**
+ * The {@code Start} class represents a command to start recording.
+ * It implements the {@link Command} interface.
+ */
 public class Start implements Command {
     private Recorder recorder;
 
@@ -32,10 +36,16 @@ public class Start implements Command {
         System.out.println("Recording started ....." + "\n");
     }
 
+    /**
+     * No memento to set for the start recording command.
+     */
     public void setMemento(Memento memento) {
         //no memento to set
     }
 
+    /**
+     * No memento to return for the start recording command.
+     */
     public Memento getMemento() {
         //no memento to return
         return null;

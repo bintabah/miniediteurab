@@ -7,6 +7,10 @@ import fr.istic.aco.editor.interfaces.UndoManager;
 import fr.istic.aco.editor.mementos.CopyMemento;
 import fr.istic.aco.editor.mementos.Memento;
 
+/**
+ * The {@code CopySelectedText} class represents a command to copy the currently selected text.
+ * It implements the {@link Command} interface.
+ */
 public class CopySelectedText implements Command {
     private Engine engine;
     private Recorder recorder;

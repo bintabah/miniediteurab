@@ -20,6 +20,10 @@ import fr.istic.aco.editor.commands.Insert;
 import fr.istic.aco.editor.commands.PasteClipboard;
 import fr.istic.aco.editor.commands.Redo;
 import fr.istic.aco.editor.commands.SelectionChange;
+
+/**
+ * The {@code Editor} class is the main class of the editor.
+ */
 public class Editor {
     private UserInterface userInterface;
     private Engine engine;

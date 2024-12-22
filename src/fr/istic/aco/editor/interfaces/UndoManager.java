@@ -4,6 +4,9 @@ import fr.istic.aco.editor.commands.Command;
 import fr.istic.aco.editor.helpers.Pair;
 import fr.istic.aco.editor.mementos.Memento;
 
+/**
+ * The {@code UndoManager} interface represents an undo manager that manages the undoing and redoing of commands.
+ */
 public interface UndoManager {
 
     /**
@@ -22,5 +25,9 @@ public interface UndoManager {
      */
     public void redo();
 
+    /**
+     * Checks if the undo manager is currently replaying commands.
+     * @return true if replaying, false otherwise.
+     */
     public boolean isReplaying();
 }

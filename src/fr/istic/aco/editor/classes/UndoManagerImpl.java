@@ -20,6 +20,11 @@ public class UndoManagerImpl implements UndoManager {
     private Engine engine;
     private boolean isReplaying;
 
+    /**
+     * Constructor for the UndoManagerImpl class.
+     * 
+     * @param engine The engine that manages the buffer.
+     */
     public UndoManagerImpl(Engine engine) {
         this.pastCommands = new ArrayList<>();
         this.futureCommands = new ArrayList<>();

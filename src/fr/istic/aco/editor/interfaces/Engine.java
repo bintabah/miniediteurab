@@ -6,7 +6,6 @@ package fr.istic.aco.editor.interfaces;
  * @author plouzeau
  * @version 1.0
  */
-
 public interface Engine {
 
     /**
@@ -58,5 +57,8 @@ public interface Engine {
      */
     void delete();
 
+    /**
+     * Removes the contents of the selection in the buffer and copies it to the clipboard
+     */
     void reset();
 }

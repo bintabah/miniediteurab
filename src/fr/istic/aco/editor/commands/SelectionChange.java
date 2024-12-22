@@ -8,6 +8,10 @@ import fr.istic.aco.editor.interfaces.UserInterface;
 import fr.istic.aco.editor.mementos.Memento;
 import fr.istic.aco.editor.mementos.SelectionChangeMemento;
 
+/**
+ * The {@code SelectionChange} class represents a command to change the selection indices.
+ * It implements the {@link Command} interface.
+ */
 public class SelectionChange implements Command {
     private Engine engine;
     private UserInterface userInterface;

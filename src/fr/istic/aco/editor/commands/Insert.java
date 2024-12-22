@@ -8,6 +8,10 @@ import fr.istic.aco.editor.interfaces.UserInterface;
 import fr.istic.aco.editor.mementos.InsertMemento;
 import fr.istic.aco.editor.mementos.Memento;
 
+/**
+ * The {@code Insert} class represents a command to insert text into the buffer.
+ * It implements the {@link Command} interface.
+ */
 public class Insert implements Command {
     private Engine engine;
     private UserInterface userInterface;

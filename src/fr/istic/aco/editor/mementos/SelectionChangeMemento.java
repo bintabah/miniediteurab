@@ -1,5 +1,9 @@
 package fr.istic.aco.editor.mementos;
 
+/**
+ * The {@code SelectionChangeMemento} class represents a memento for the SelectionChange command.
+ * It implements the {@link Memento} interface.
+ */
 public class SelectionChangeMemento implements Memento {
     private int begin;
     private int end;

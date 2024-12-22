@@ -18,6 +18,9 @@ public class UserInterfaceImpl implements UserInterface {
     private Map<String, Command> commands;
     private Scanner scanner;
 
+    /**
+     * Constructor for the UserInterfaceImpl class.
+     */
     public UserInterfaceImpl() {
         this.text = "";
         this.begin = 0;

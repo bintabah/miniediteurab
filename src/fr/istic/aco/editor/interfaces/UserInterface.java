@@ -4,6 +4,9 @@ import java.io.InputStream;
 
 import fr.istic.aco.editor.commands.Command;
 
+/**
+ * The {@code UserInterface} interface represents a user interface that interacts with the user.
+ */
 public interface UserInterface {
     /**
      * Retrieves the beginning index or position.

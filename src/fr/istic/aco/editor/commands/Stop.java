@@ -3,6 +3,10 @@ package fr.istic.aco.editor.commands;
 import fr.istic.aco.editor.interfaces.Recorder;
 import fr.istic.aco.editor.mementos.Memento;
 
+/**
+ * The {@code Stop} class represents a Stop command that stops the recording process.
+ * It implements the {@link Command} interface.
+ */
 public class Stop implements Command {
     private Recorder recorder;
 
@@ -32,10 +36,16 @@ public class Stop implements Command {
         System.out.println("..... Recording finished." + "\n");
     }
 
+    /**
+     * No memento to set for the stop recording command.
+     */
     public void setMemento(Memento memento) {
         //no memento to set
     }
 
+    /**
+     * No memento to return for the stop recording command.
+     */
     public Memento getMemento() {
         //no memento to return
         return null;

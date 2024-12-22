@@ -38,5 +38,9 @@ public interface Recorder {
     */
    public boolean isRecording();
 
+   /**
+    * Checks if the recorder is currently replaying commands.
+    * @return true if the recorder is replaying, false otherwise.
+    */
    public boolean isReplaying();
 }

@@ -7,6 +7,10 @@ import fr.istic.aco.editor.interfaces.UndoManager;
 import fr.istic.aco.editor.mementos.DeleteMemento;
 import fr.istic.aco.editor.mementos.Memento;
 
+/**
+ * The {@code Delete} class represents a command to delete the currently selected text.
+ * It implements the {@link Command} interface.
+ */
 public class Delete implements Command {
     private Engine engine;
     private Recorder recorder;

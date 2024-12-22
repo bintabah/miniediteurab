@@ -16,6 +16,9 @@ import fr.istic.aco.editor.interfaces.Recorder;
 import fr.istic.aco.editor.interfaces.UndoManager;
 import fr.istic.aco.editor.interfaces.UserInterface;
 
+/**
+ * The {@code UndoManagerImplTest} class tests the functionality of the {@link UndoManagerImpl} class.
+ */
 public class UndoManagerImplTest {
     private UserInterface userInterface;
     private UndoManager manager;

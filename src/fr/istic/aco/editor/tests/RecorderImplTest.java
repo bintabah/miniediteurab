@@ -24,6 +24,9 @@ import fr.istic.aco.editor.commands.CutSelectedText;
 import fr.istic.aco.editor.commands.Delete;
 import fr.istic.aco.editor.commands.CopySelectedText;
 
+/**
+ * The {@code RecorderImplTest} class tests the functionality of the {@link RecorderImpl} class.
+ */
 public class RecorderImplTest {
     private RecorderImpl recorder;
     private Engine engine;

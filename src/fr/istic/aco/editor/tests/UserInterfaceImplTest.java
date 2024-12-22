@@ -1,7 +1,5 @@
 package fr.istic.aco.editor.tests;
 
-import org.junit.jupiter.api.Test;
-
 import fr.istic.aco.editor.classes.EngineImpl;
 import fr.istic.aco.editor.classes.RecorderImpl;
 import fr.istic.aco.editor.classes.UndoManagerImpl;
@@ -20,10 +18,13 @@ import fr.istic.aco.editor.interfaces.UndoManager;
 import fr.istic.aco.editor.interfaces.UserInterface;
 
 import static org.junit.jupiter.api.Assertions.*;
-
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.DisplayName;
+import org.junit.jupiter.api.Test;
 
+/**
+ * The {@code UserInterfaceImplTest} class tests the functionality of the {@link UserInterfaceImpl} class.
+ */
 public class UserInterfaceImplTest {
     private UserInterface userInterface;
     private UndoManager manager;

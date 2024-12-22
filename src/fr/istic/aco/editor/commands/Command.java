@@ -2,6 +2,9 @@ package fr.istic.aco.editor.commands;
 
 import fr.istic.aco.editor.mementos.Memento;
 
+/**
+ * The {@code Command} interface represents a command that can be executed and undone.
+ */
 public interface Command {
     /**
      * Executes the action encapsulated by the command.

@@ -7,6 +7,10 @@ import fr.istic.aco.editor.interfaces.UndoManager;
 import fr.istic.aco.editor.mementos.CutMemento;
 import fr.istic.aco.editor.mementos.Memento;
 
+/**
+ * The {@code CutSelectedText} class represents a command to cut the currently selected text.
+ * It implements the {@link Command} interface.
+ */
 public class CutSelectedText implements Command {
     private Engine engine;
     private Recorder recorder;

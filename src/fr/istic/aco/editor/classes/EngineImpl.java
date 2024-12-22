@@ -3,11 +3,18 @@ package fr.istic.aco.editor.classes;
 import fr.istic.aco.editor.interfaces.Engine;
 import fr.istic.aco.editor.interfaces.Selection;
 
+/**
+ * Main API for the text editing engine
+ * @version 1.0
+ */
 public class EngineImpl implements Engine {
     private String clipBoard;
     private StringBuilder buffer;
     private Selection selection;
 
+    /**
+     * Constructor to create an EngineImpl object
+     */
     public EngineImpl() {
         this.clipBoard = "";
         this.buffer = new StringBuilder();
@@ -101,6 +108,11 @@ public class EngineImpl implements Engine {
         int end = this.getSelection().getEndIndex();
         this.getSelection().setEndIndex(this.getSelection().getEndIndex() - (end - start));
     }
+
+    /**
+     * Replaces the contents of the buffer with the given string
+     * @param s the text to replace the buffer contents with
+     */
     @Override
     public void reset(){
         this.buffer.setLength(0);
