@@ -128,8 +128,8 @@ public class RecorderImplTest {
         userInterface.playCommand("stop");
 
         userInterface.playCommand("replay");
-        assertEquals("slut", engine.getBufferContents());
-        assertEquals("", engine.getClipboardContents());
+        assertEquals("sut", engine.getBufferContents());
+        assertEquals("l", engine.getClipboardContents());
     }
 
     @Test

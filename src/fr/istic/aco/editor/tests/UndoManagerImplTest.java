@@ -10,7 +10,6 @@ import fr.istic.aco.editor.*;
 import fr.istic.aco.editor.commands.*;
 
 public class UndoManagerImplTest {
-
     private UserInterface userInterface;
     private UndoManager manager;
     private Engine engine;
