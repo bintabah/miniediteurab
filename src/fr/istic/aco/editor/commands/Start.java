@@ -19,12 +19,6 @@ public class Start implements Command {
      * happening,
      * and starts the recording if none of these conditions are true.
      */
-    /**
-     * Executes the start recording command.
-     * It checks whether recording is already in progress or if replaying is
-     * happening,
-     * and starts the recording if none of these conditions are true.
-     */
     @Override
     public void execute() {
         if (this.recorder.isRecording()) {
@@ -38,12 +32,6 @@ public class Start implements Command {
     }
 
     public void setMemento(Memento memento) {
-        //no memento to set
-    }
-
-    public Memento getMemento() {
-        //no memento to return
-        return null;
         //no memento to set
     }
 

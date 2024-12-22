@@ -28,7 +28,6 @@ public class Stop implements Command {
     @Override
     public void execute() {
         if (!recorder.isRecording()) {
-        if (!recorder.isRecording()) {
             System.out.println("..... Recording not started." + "\n");
         } else if (recorder.isReplaying()) {
             System.out.println("..... Cannot stop recording while replaying." + "\n");
@@ -39,12 +38,6 @@ public class Stop implements Command {
     }
 
     public void setMemento(Memento memento) {
-        //no memento to set
-    }
-
-    public Memento getMemento() {
-        //no memento to return
-        return null;
         //no memento to set
     }
 

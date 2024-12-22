@@ -92,11 +92,6 @@ public class UserInterfaceImpl implements UserInterface {
             throw new IllegalArgumentException("Command " + id + " not found!");
         }
         command.execute();
-        Command command = commands.get(id);
-        if (command == null) {
-            throw new IllegalArgumentException("Command " + id + " not found!");
-        }
-        command.execute();
     }
  
     /**
