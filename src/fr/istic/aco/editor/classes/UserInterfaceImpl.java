@@ -9,6 +9,10 @@ import java.util.Scanner;
 import fr.istic.aco.editor.commands.Command;
 import fr.istic.aco.editor.interfaces.UserInterface;
 
+/**
+ * UserInterfaceImpl class
+ * A class that implements the UserInterface interface
+ */
 public class UserInterfaceImpl implements UserInterface {
     private String text;
     private int begin;
@@ -18,6 +22,9 @@ public class UserInterfaceImpl implements UserInterface {
     private Map<String, Command> commands;
     private Scanner scanner;
 
+    /**
+     * Constructs a new {@code UserInterfaceImpl} object.
+     */
     public UserInterfaceImpl() {
         this.text = "";
         this.begin = 0;

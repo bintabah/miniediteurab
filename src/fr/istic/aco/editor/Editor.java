@@ -11,6 +11,10 @@ import fr.istic.aco.editor.commands.SelectionChange;
 import fr.istic.aco.editor.interfaces.Engine;
 import fr.istic.aco.editor.interfaces.UserInterface;
 
+/**
+ * Editor class
+ * Main class to run the editor
+ */
 public class Editor {
     private UserInterface userInterface;
     private Engine engine;

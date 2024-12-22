@@ -2,6 +2,10 @@ package fr.istic.aco.editor.commands;
 
 import fr.istic.aco.editor.interfaces.Engine;
 
+/**
+ * Delete class
+ * A command that deletes the currently selected text from the buffer.
+ */
 public class Delete implements Command {
     private Engine engine;
 

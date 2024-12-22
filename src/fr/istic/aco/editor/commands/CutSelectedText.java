@@ -2,6 +2,10 @@ package fr.istic.aco.editor.commands;
 
 import fr.istic.aco.editor.interfaces.Engine;
 
+/**
+ * CopySelectedText class
+ * A command that copies the currently selected text to the clipboard.
+ */
 public class CutSelectedText implements Command {
     private Engine engine;
 

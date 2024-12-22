@@ -3,11 +3,18 @@ package fr.istic.aco.editor.classes;
 import fr.istic.aco.editor.interfaces.Engine;
 import fr.istic.aco.editor.interfaces.Selection;
 
+/**
+ * EngineImpl class
+ * A class that represents the engine of a text editor
+ */
 public class EngineImpl implements Engine {
     private String clipBoard;
     private StringBuilder buffer;
     private Selection selection;
 
+    /**
+     * Constructor
+     */
     public EngineImpl() {
         this.clipBoard = "";
         this.buffer = new StringBuilder();

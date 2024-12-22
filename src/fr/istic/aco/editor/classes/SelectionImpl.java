@@ -2,6 +2,10 @@ package fr.istic.aco.editor.classes;
 
 import fr.istic.aco.editor.interfaces.Selection;
 
+/**
+ * SelectionImpl class
+ * A class that represents a selection of text in a buffer
+ */
 public class SelectionImpl implements Selection {
     private StringBuilder buffer;
     private int beginIndex;

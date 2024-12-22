@@ -2,6 +2,10 @@ package fr.istic.aco.editor.commands;
 
 import fr.istic.aco.editor.interfaces.Engine;
 
+/**
+ * PasteClipboard class
+ * A command that pastes the contents of the clipboard into the buffer.
+ */
 public class PasteClipboard implements Command {
     private Engine engine;
 

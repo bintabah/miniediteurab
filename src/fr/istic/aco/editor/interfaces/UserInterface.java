@@ -4,6 +4,10 @@ import java.io.InputStream;
 
 import fr.istic.aco.editor.commands.Command;
 
+/**
+ * UserInterface interface
+ * Main API for the user interface
+ */
 public interface UserInterface {
     /**
      * Retrieves the beginning index or position.

@@ -9,8 +9,11 @@ import fr.istic.aco.editor.interfaces.Selection;
 
 import static org.junit.jupiter.api.Assertions.*;
 
+/**
+ * EngineTest class
+ * Test class for the Engine class
+ */
 class EngineTest {
-
     private Engine engine;
     private Selection selection;
 

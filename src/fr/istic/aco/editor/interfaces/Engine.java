@@ -6,7 +6,6 @@ package fr.istic.aco.editor.interfaces;
  * @author plouzeau
  * @version 1.0
  */
-
 public interface Engine {
 
     /**

@@ -18,6 +18,10 @@ import static org.junit.jupiter.api.Assertions.*;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.DisplayName;
 
+/**
+ * UserInterfaceImplTest class
+ * Test class for the UserInterfaceImpl class
+ */
 public class UserInterfaceImplTest {
     private UserInterface userInterface;
     private Engine engine;

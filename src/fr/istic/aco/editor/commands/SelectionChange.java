@@ -3,6 +3,10 @@ package fr.istic.aco.editor.commands;
 import fr.istic.aco.editor.interfaces.Engine;
 import fr.istic.aco.editor.interfaces.UserInterface;
 
+/**
+ * SelectionChange class
+ * A command that changes the selection range in the buffer.
+ */
 public class SelectionChange implements Command {
     private Engine engine;
     private UserInterface userInterface;

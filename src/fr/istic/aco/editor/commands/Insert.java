@@ -3,6 +3,10 @@ package fr.istic.aco.editor.commands;
 import fr.istic.aco.editor.interfaces.Engine;
 import fr.istic.aco.editor.interfaces.UserInterface;
 
+/**
+ * Insert class
+ * A command that inserts text into the buffer.
+ */
 public class Insert implements Command {
     private Engine engine;
     private UserInterface userInterface;
