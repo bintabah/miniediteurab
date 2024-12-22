@@ -27,10 +27,33 @@ public class Editor {
     private UndoManager manager;
 
     /**
+     * Welcome message
+     */
+    private void welcomeMessage(){
+        System.out.println("\n" + ".......... Mini-Editeur AB .........." + "\n");
+
+        System.out.println("^^^ LISTE DES COMMANDES DISPONIBLES ^^^");
+        System.out.println("insert <texte> : Insérer du texte dans le buffer.");
+        System.out.println("select <début> <fin> : Sélectionner une portion du texte.");
+        System.out.println("cut : Couper le texte sélectionné et le placer dans le presse-papier.");
+        System.out.println("copy : Copier le texte sélectionné dans le presse-papier.");
+        System.out.println("paste : Insérer le contenu du presse-papier à l’endroit sélectionné.");
+        System.out.println("delete : Supprimer le texte sélectionné.");
+        System.out.println("start : Démarrer un enregistrement des commandes.");
+        System.out.println("stop : Arrêter l’enregistrement des commandes.");
+        System.out.println("replay : Rejouer les commandes enregistrées.");
+        System.out.println("undo : Annuler la dernière commande.");
+        System.out.println("redo : Réexécuter la dernière commande annulée.");
+        System.out.println("exit : Quitter le programme.\n");
+
+        System.out.println("............ Let's start! ............\n");
+    }
+
+    /**
      * Runs the editor
      */
     private void run() {
-        System.out.println("\n" + ".......... Mini-Editeur AB .........." + "\n");
+        welcomeMessage();
         userInterface = new UserInterfaceImpl();
         engine = new EngineImpl();
         recorder = new RecorderImpl();
