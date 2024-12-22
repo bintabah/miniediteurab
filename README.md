@@ -159,6 +159,9 @@ The `UserInterface` component allows simulated user inputs, which are then execu
 
 ## Getting Started
 
+0. **Documentation**
+Refer to the [Javadoc](https://gitlab2.istic.univ-rennes1.fr/hbah/miniediteurab/-/tree/main/docs) for detailed class and method documentation.
+
 1. **Run the Application:**
    - Use an IDE like IntelliJ IDEA or Eclipse to open the project.
    - Ensure the required Java version (e.g., JDK 8+) is installed.
