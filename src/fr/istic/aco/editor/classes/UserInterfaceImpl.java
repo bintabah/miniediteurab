@@ -1,22 +1,23 @@
-package fr.istic.aco.editor;
-
-import java.io.IOException;
-import java.io.InputStream;
-import java.util.HashMap;
+package fr.istic.aco.editor.classes;
+ 
 import java.util.Map;
 import java.util.Scanner;
-
+import java.util.HashMap;
+import java.io.IOException;
+import java.io.InputStream;
+ 
 import fr.istic.aco.editor.commands.Command;
-
+import fr.istic.aco.editor.interfaces.UserInterface;
+ 
 public class UserInterfaceImpl implements UserInterface {
     private String text;
     private int begin;
     private int end;
-
+ 
     private boolean stopLoop;
     private Map<String, Command> commands;
     private Scanner scanner;
-
+ 
     public UserInterfaceImpl() {
         this.text = "";
         this.begin = 0;
@@ -25,7 +26,7 @@ public class UserInterfaceImpl implements UserInterface {
         this.commands = new HashMap<>();
         this.scanner = null;
     }
-
+ 
     /**
      * Retrieves the beginning index or position.
      *
@@ -35,7 +36,7 @@ public class UserInterfaceImpl implements UserInterface {
     public int getBegin() {
         return this.begin;
     }
-
+ 
     /**
      * Retrieves the ending index or position.
      *
@@ -45,7 +46,7 @@ public class UserInterfaceImpl implements UserInterface {
     public int getEnd() {
         return this.end;
     }
-
+ 
     /**
      * Retrieves the text.
      *
@@ -55,7 +56,7 @@ public class UserInterfaceImpl implements UserInterface {
     public void setBegin(int start) {
         this.begin = start;
     }
-
+ 
     /**
      * Sets the ending index or position.
      *
@@ -65,15 +66,15 @@ public class UserInterfaceImpl implements UserInterface {
     public void setEnd(int end) {
         this.end = end;
     }
-
-    /*
+ 
+    /**
      * To retrieve the text
      */
     @Override
     public String getText() {
         return this.text;
     }
-
+ 
     /*
      * To insert a text
      */
@@ -81,96 +82,88 @@ public class UserInterfaceImpl implements UserInterface {
     public void setText(String text) {
         this.text = text;
     }
-
-    /*
+ 
+    /**
      * To launch a command based on its id
      */
     public void playCommand(String id) {
-        commands.get(id).execute();
+        Command command = commands.get(id);
+        if (command == null) {
+            throw new IllegalArgumentException("Command " + id + " not found!");
+        }
+        command.execute();
     }
-
-    /*
+ 
+    /**
      * To set the input stream
      */
     @Override
     public void setReadStream(InputStream inputStream) {
-        if(inputStream == null) {
+        if (inputStream == null) {
             throw new IllegalArgumentException("null inputStream");
         }
         this.scanner = new Scanner(inputStream);
     }
-
-    /*
+ 
+    /**
      * To run the invoker loop
      */
     @Override
     public void runInvokerLoop() {
         while (!stopLoop) {
-            String userInputLine = null;
-            String cmd = null;
-            String arg1 = null;
-            String arg2 = null;
-
             try {
-                userInputLine = readUserInput();
-                Scanner scan = new Scanner(userInputLine);
-                if (scan.hasNext()) {
-                    cmd = scan.next();
+                String input = readUserInput();
+                String[] parts = input.split(" ", 2);
+                String commandId = parts[0];
+                String commandParam = parts.length > 1 ? parts[1] : null;
+    
+                if (commandId.equals("insert") && commandParam != null) {
+                    setText(commandParam);
+                } else if (commandId.equals("select") && commandParam != null) {
+                    String[] indices = commandParam.split(" ");
+                    if (indices.length == 2) {
+                        try {
+                            int begin = Integer.parseInt(indices[0]);
+                            int end = Integer.parseInt(indices[1]);
+                            setBegin(begin);
+                            setEnd(end);
+                        } catch (NumberFormatException e) {
+                            System.out.println("Invalid indices for selection.");
+                        }
+                    } else {
+                        System.out.println("Selection command requires two indices.");
+                    }
                 }
-                if (scan.hasNext()) {
-                    arg1 = scan.next();
-                }
-                if (scan.hasNext()) {
-                    arg2 = scan.next();
+ 
+                try {
+                    playCommand(commandId);
+                } catch (Exception e) {
+                    System.out.println(e.getMessage() + "\n");
                 }
             } catch (IOException e) {
                 e.printStackTrace();
             }
-
-            if (userInputLine == null) {
-                stopLoop = true;
-                break;
-            }
-
-            Command cmdToExecute = commands.get(cmd);
-            if (cmdToExecute != null) {
-                switch (cmd) {
-                    case "insert":
-                        this.setText(arg1);
-                        break;
-
-                    case "select":
-                        this.setBegin(Integer.parseInt(arg1));
-                        this.setEnd(Integer.parseInt(arg2));
-                        break;
-
-                    default:
-                        break;
-                }
-                cmdToExecute.execute();
-            }
-
         }
     }
-
-    /*
+ 
+    /**
      * To stop the invoker loop
      */
     @Override
     public void stopLoop() {
         stopLoop = true;
     }
-
-    /*
+ 
+    /**
      * Reads the user input
      */
     private String readUserInput() throws IOException {
-        if(scanner == null) {
+        if (scanner == null) {
             throw new IllegalArgumentException("null scanner");
         }
         return scanner.nextLine();
     }
-
+ 
     /**
      * Registers a new keyword/command pair
      *

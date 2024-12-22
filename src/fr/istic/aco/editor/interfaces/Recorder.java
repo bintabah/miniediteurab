@@ -1,4 +1,4 @@
-package fr.istic.aco.editor;
+package fr.istic.aco.editor.interfaces;
 
 import fr.istic.aco.editor.commands.Command;
 

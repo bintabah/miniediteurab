@@ -1,19 +1,20 @@
 package fr.istic.aco.editor.mementos;
 
 public class PasteClipboardMemento implements Memento {
-    private int begin;
-    private int end;
+    private String text;
 
-    public PasteClipboardMemento(int begin, int end) {
-        this.begin = begin;
-        this.end = end;
+    /**
+     * Constructor to create a PasteClipboardMemento.
+     * @param text the text of clipboard
+     */
+    public PasteClipboardMemento(String text) {
+        this.text = text;
     }
 
-    public int getBeginIndex() {
-        return begin;
+    /*
+     * Get the text of clipboard.
+     */
+    public String getText() {
+        return text;
     }
-    public int getEndIndex() {
-        return end;
-    }
-    
 }

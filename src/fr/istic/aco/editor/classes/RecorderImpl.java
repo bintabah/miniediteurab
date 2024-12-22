@@ -1,11 +1,11 @@
-package fr.istic.aco.editor;
+package fr.istic.aco.editor.classes;
 
 import java.util.ArrayList;
 import java.util.List;
-import java.util.Map;
 
 import fr.istic.aco.editor.commands.Command;
-import fr.istic.aco.editor.mementos.Memento;
+import fr.istic.aco.editor.helpers.Pair;
+import fr.istic.aco.editor.interfaces.Recorder;import fr.istic.aco.editor.mementos.Memento;
 
 /**
  * class Recorder - Manages the recording and replaying of commands.

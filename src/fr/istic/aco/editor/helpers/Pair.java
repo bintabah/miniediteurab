@@ -1,4 +1,4 @@
-package fr.istic.aco.editor;
+package fr.istic.aco.editor.helpers;
 
 public class Pair<T1, T2> {
     private T1 first;
