@@ -17,9 +17,9 @@ The development process uses a spiral model to manage three successive versions:
 3. **Version 3**: Introduces advanced undo/redo functionality with unlimited history, allowing the user to restore the editor's content to its initial state.
 
 Each version is maintained on its own branch:
-- **Version 1**: `[branch v1](https://gitlab2.istic.univ-rennes1.fr/hbah/mini-editeur-ab/tree/v1)`
-- **Version 2**: `[branch v2](https://gitlab2.istic.univ-rennes1.fr/hbah/mini-editeur-ab/tree/v2)`
-- **Version 3**: `[branch v3](https://gitlab2.istic.univ-rennes1.fr/hbah/mini-editeur-ab/tree/v3)`
+- **`Version 1`**: [branch v1](https://gitlab2.istic.univ-rennes1.fr/hbah/mini-editeur-ab/tree/v1)
+- **`Version 2`**: [branch v2](https://gitlab2.istic.univ-rennes1.fr/hbah/mini-editeur-ab/tree/v2)
+- **`Version 3`**: [branch v3](https://gitlab2.istic.univ-rennes1.fr/hbah/mini-editeur-ab/tree/v3)
 
 ---
 
