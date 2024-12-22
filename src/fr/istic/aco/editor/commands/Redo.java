@@ -5,11 +5,9 @@ import fr.istic.aco.editor.mementos.Memento;
 
 public class Redo implements Command {
     private UndoManager manager;
-    private Memento m;
 
     /**
      * Constructor for the Redo command.
-     * 
      * @param manager The UndoManger responsible for managing the undoing commands process.
      */
     public Redo(UndoManager manager) {

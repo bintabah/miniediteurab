@@ -7,6 +7,7 @@ import fr.istic.aco.editor.commands.Replay;
 import fr.istic.aco.editor.commands.CopySelectedText;
 import fr.istic.aco.editor.commands.CutSelectedText;
 import fr.istic.aco.editor.commands.Delete;
+import fr.istic.aco.editor.commands.Exit;
 import fr.istic.aco.editor.commands.Insert;
 import fr.istic.aco.editor.commands.PasteClipboard;
 import fr.istic.aco.editor.commands.Redo;
@@ -21,7 +22,7 @@ public class Editor {
      * Runs the editor
      */
     private void run() {
-        System.out.println("\n" + ".......... Mini-Editeur AB - v1.0 .........." + "\n");
+        System.out.println("\n" + ".......... Mini-Editeur AB .........." + "\n");
         userInterface = new UserInterfaceImpl();
         engine = new EngineImpl();
         recorder = new RecorderImpl();
@@ -49,6 +50,7 @@ public class Editor {
         userInterface.addCommand("replay", new Replay(recorder));
         userInterface.addCommand("undo", new Undo(manager));
         userInterface.addCommand("redo", new Redo(manager));
+        userInterface.addCommand("exit", new Exit());
     }
 
     /**

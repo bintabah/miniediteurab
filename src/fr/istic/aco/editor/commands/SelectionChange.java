@@ -16,11 +16,9 @@ public class SelectionChange implements Command {
 
     /**
      * Constructor for the selection change command.
-     * 
      * @param engine        The engine that manages the selection.
      * @param userInterface The user interface that provides the selection indices.
-     * @param recorder      The recorder to save the command for undo/redo
-     *                      functionality.
+     * @param recorder      The recorder to save the command for undo/redo.
      */
     public SelectionChange(Engine engine, UserInterface userInterface, Recorder recorder, UndoManager manager) {
         this.engine = engine;
@@ -52,7 +50,6 @@ public class SelectionChange implements Command {
 
     /**
      * Creates a memento to store the state of the selection.
-     * 
      * @return A {@link Memento} representing the selection indices.
      */
     public Memento getMemento() {
@@ -61,7 +58,6 @@ public class SelectionChange implements Command {
 
     /**
      * Restores the selection state from the given memento.
-     * 
      * @param memento The memento containing the state of the selection.
      */
     public void setMemento(Memento memento) {
@@ -70,7 +66,8 @@ public class SelectionChange implements Command {
         int end = selectionMemento.getEndIndex();
 
         if ((engine.getSelection().getBufferBeginIndex() < begin) && (engine.getSelection().getBufferEndIndex() < end)){
-            System.out.println("Cette selection est illégale" + "\n");
+            System.out.println("Cette selection est illégale");
+            throw new IllegalArgumentException();
         } else {
             userInterface.setBegin(begin);
             userInterface.setEnd(end);

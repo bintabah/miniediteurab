@@ -8,7 +8,6 @@ public class Replay implements Command {
 
     /**
      * Constructor for the replay command.
-     * 
      * @param recorder The recorder responsible for managing the recorded commands.
      */
     public Replay(Recorder recorder) {

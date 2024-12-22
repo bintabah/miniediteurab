@@ -17,11 +17,11 @@ import fr.istic.aco.editor.commands.Insert;
 import fr.istic.aco.editor.commands.PasteClipboard;
 import fr.istic.aco.editor.commands.SelectionChange;
 import fr.istic.aco.editor.commands.Start;
-import fr.istic.aco.editor.commands.Undo;
 
 import static org.junit.jupiter.api.Assertions.*;
 
 import org.junit.jupiter.api.BeforeEach;
+import org.junit.jupiter.api.DisplayName;
 
 public class UserInterfaceImplTest {
     private UserInterface userInterface;
@@ -36,8 +36,6 @@ public class UserInterfaceImplTest {
     private Command deleteCommand;
     private Command startCommand;
     private Command stopCommand;
-    private Command undoCommand;
-    private Command redoCommand;
 
     @BeforeEach
     void setUp() {
@@ -61,11 +59,10 @@ public class UserInterfaceImplTest {
         userInterface.addCommand("paste", pasteCommand);
         userInterface.addCommand("start", startCommand);
         userInterface.addCommand("stop", stopCommand);
-        userInterface.addCommand("undo", undoCommand);
-        userInterface.addCommand("redo", redoCommand);
     }
 
     @Test
+    @DisplayName("Test inserting text and updating selection")
     public void insertText() {
         userInterface.setText("salut");
         userInterface.playCommand("insert");
@@ -73,15 +70,19 @@ public class UserInterfaceImplTest {
         assertEquals("salut", engine.getBufferContents());
         assertEquals(5, engine.getSelection().getEndIndex());
         assertEquals(5, engine.getSelection().getBeginIndex());
+
         userInterface.setBegin(1);
         userInterface.setEnd(2);
         userInterface.playCommand("select");
         assertEquals(1, engine.getSelection().getBeginIndex());
+        assertEquals(2, engine.getSelection().getEndIndex());
+
         userInterface.setText(" bisous ");
         userInterface.playCommand("insert");
         assertEquals("s bisous lut", engine.getBufferContents());
         assertEquals(9, engine.getSelection().getEndIndex());
         assertEquals(12, engine.getSelection().getBufferEndIndex());
+
         userInterface.setBegin(12);
         userInterface.setEnd(12);
         userInterface.playCommand("select");
@@ -90,23 +91,28 @@ public class UserInterfaceImplTest {
     }
 
     @Test
+    @DisplayName("Test deleting text and buffer consistency")
     public void deleteText() {
         userInterface.setText("salut");
         userInterface.playCommand("insert");
+
         userInterface.setBegin(1);
         userInterface.setEnd(2);
         userInterface.playCommand("select");
         userInterface.playCommand("delete");
         assertEquals("slut", engine.getBufferContents());
+
         userInterface.setText(" HADJA ");
         userInterface.playCommand("insert");
         assertEquals("s HADJA lut", engine.getBufferContents());
     }
 
     @Test
+    @DisplayName("Test copying text to clipboard")
     public void copyText() {
         userInterface.setText("salut");
         userInterface.playCommand("insert");
+
         userInterface.setBegin(1);
         userInterface.setEnd(2);
         userInterface.playCommand("select");
@@ -118,9 +124,11 @@ public class UserInterfaceImplTest {
     }
 
     @Test
+    @DisplayName("Test cutting text to clipboard and buffer update")
     public void cutText() {
         userInterface.setText("salut");
         userInterface.playCommand("insert");
+
         userInterface.setBegin(1);
         userInterface.setEnd(2);
         userInterface.playCommand("select");
@@ -131,9 +139,11 @@ public class UserInterfaceImplTest {
     }
 
     @Test
+    @DisplayName("Test pasting text from clipboard into buffer")
     public void pasteText() {
         userInterface.setText("hello");
         userInterface.playCommand("insert");
+
         userInterface.setBegin(1);
         userInterface.setEnd(2);
         userInterface.playCommand("select");
@@ -152,6 +162,7 @@ public class UserInterfaceImplTest {
         userInterface.playCommand("select");
         userInterface.playCommand("cut");
         assertEquals("e", engine.getClipboardContents());
+
         userInterface.setBegin(0);
         userInterface.setEnd(0);
         userInterface.playCommand("select");
