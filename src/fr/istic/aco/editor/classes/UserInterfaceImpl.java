@@ -9,6 +9,9 @@ import java.io.InputStream;
 import fr.istic.aco.editor.commands.Command;
 import fr.istic.aco.editor.interfaces.UserInterface;
 
+/**
+ * Implements the UserInterface for a text-based editor system.
+ */
 public class UserInterfaceImpl implements UserInterface {
     private String text;
     private int begin;
