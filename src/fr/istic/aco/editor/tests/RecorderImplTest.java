@@ -6,12 +6,9 @@ import org.junit.jupiter.api.DisplayName;
 
 import static org.junit.jupiter.api.Assertions.*;
 
-import fr.istic.aco.editor.classes.Engine;
 import fr.istic.aco.editor.classes.EngineImpl;
 import fr.istic.aco.editor.classes.RecorderImpl;
-import fr.istic.aco.editor.classes.UndoManager;
 import fr.istic.aco.editor.classes.UndoManagerImpl;
-import fr.istic.aco.editor.classes.UserInterface;
 import fr.istic.aco.editor.classes.UserInterfaceImpl;
 import fr.istic.aco.editor.commands.Insert;
 import fr.istic.aco.editor.commands.Command;
@@ -20,6 +17,9 @@ import fr.istic.aco.editor.commands.Replay;
 import fr.istic.aco.editor.commands.SelectionChange;
 import fr.istic.aco.editor.commands.Start;
 import fr.istic.aco.editor.commands.Stop;
+import fr.istic.aco.editor.interfaces.Engine;
+import fr.istic.aco.editor.interfaces.UndoManager;
+import fr.istic.aco.editor.interfaces.UserInterface;
 import fr.istic.aco.editor.commands.CutSelectedText;
 import fr.istic.aco.editor.commands.Delete;
 import fr.istic.aco.editor.commands.CopySelectedText;

@@ -5,6 +5,7 @@ import java.util.ArrayList;
 
 import fr.istic.aco.editor.commands.Command;
 import fr.istic.aco.editor.helpers.Pair;
+import fr.istic.aco.editor.interfaces.Recorder;
 import fr.istic.aco.editor.mementos.Memento;
 
 /**

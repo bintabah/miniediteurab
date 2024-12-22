@@ -5,6 +5,8 @@ import java.util.List;
 
 import fr.istic.aco.editor.commands.Command;
 import fr.istic.aco.editor.helpers.Pair;
+import fr.istic.aco.editor.interfaces.Engine;
+import fr.istic.aco.editor.interfaces.UndoManager;
 import fr.istic.aco.editor.mementos.Memento;
 
 /**

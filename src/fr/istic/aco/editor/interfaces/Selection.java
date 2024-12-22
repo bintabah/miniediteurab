@@ -1,4 +1,4 @@
-package fr.istic.aco.editor.classes;
+package fr.istic.aco.editor.interfaces;
 
 /**
  * Provides access to selection control operations

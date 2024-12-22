@@ -6,15 +6,15 @@ import org.junit.jupiter.api.DisplayName;
 
 import static org.junit.jupiter.api.Assertions.*;
 
-import fr.istic.aco.editor.classes.Engine;
 import fr.istic.aco.editor.classes.EngineImpl;
-import fr.istic.aco.editor.classes.Recorder;
 import fr.istic.aco.editor.classes.RecorderImpl;
-import fr.istic.aco.editor.classes.UndoManager;
 import fr.istic.aco.editor.classes.UndoManagerImpl;
-import fr.istic.aco.editor.classes.UserInterface;
 import fr.istic.aco.editor.classes.UserInterfaceImpl;
 import fr.istic.aco.editor.commands.*;
+import fr.istic.aco.editor.interfaces.Engine;
+import fr.istic.aco.editor.interfaces.Recorder;
+import fr.istic.aco.editor.interfaces.UndoManager;
+import fr.istic.aco.editor.interfaces.UserInterface;
 
 public class UndoManagerImplTest {
     private UserInterface userInterface;

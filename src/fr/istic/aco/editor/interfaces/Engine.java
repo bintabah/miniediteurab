@@ -1,4 +1,4 @@
-package fr.istic.aco.editor.classes;
+package fr.istic.aco.editor.interfaces;
 
 /**
  * Main API for the text editing engine
