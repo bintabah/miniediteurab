@@ -2,13 +2,13 @@ package fr.istic.aco.editor.tests;
 
 import org.junit.jupiter.api.Test;
 import fr.istic.aco.editor.Engine;
-import fr.istic.aco.editor.EngineImpl;
 import fr.istic.aco.editor.Recorder;
-import fr.istic.aco.editor.RecorderImpl;
 import fr.istic.aco.editor.UndoManager;
-import fr.istic.aco.editor.UndoManagerImpl;
 import fr.istic.aco.editor.UserInterface;
-import fr.istic.aco.editor.UserInterfaceImpl;
+import fr.istic.aco.editor.classes.EngineImpl;
+import fr.istic.aco.editor.classes.RecorderImpl;
+import fr.istic.aco.editor.classes.UndoManagerImpl;
+import fr.istic.aco.editor.classes.UserInterfaceImpl;
 import fr.istic.aco.editor.commands.Command;
 import fr.istic.aco.editor.commands.CopySelectedText;
 import fr.istic.aco.editor.commands.CutSelectedText;

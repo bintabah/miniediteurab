@@ -1,8 +1,11 @@
-package fr.istic.aco.editor;
+package fr.istic.aco.editor.classes;
 
 import java.util.ArrayList;
 import java.util.List;
 
+import fr.istic.aco.editor.Engine;
+import fr.istic.aco.editor.Pair;
+import fr.istic.aco.editor.UndoManager;
 import fr.istic.aco.editor.commands.Command;
 import fr.istic.aco.editor.mementos.Memento;
 
